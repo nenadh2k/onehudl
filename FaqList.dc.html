@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
+<script>/* Standalone (Components page): follow the system theme like the pages do. Inside a page this head is not used. */(function(){function a(){var m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function s(){document.body.setAttribute("data-theme",m&&m.matches?"dark":"light")}s();m&&m.addEventListener("change",s)}if(document.body)a();else document.addEventListener("DOMContentLoaded",a)})();</script>
 </head>
 <body>
 <x-dc><helmet>
@@ -32,7 +33,7 @@ class Component extends DCLogic {
     const o = this.state.faq, Q = this.props.items || this.DEF();
     return { fid: this.props.fid ?? "faq",
       faqItems: Q.map((x, i) => { const open = o === i; return { q: x[0], a: x[1], open: open ? "true" : "false", rot: open ? "rotate(45deg)" : "rotate(0deg)",
-        ring: this.props.plainIcon ? "none" : "rgba(16, 22, 40, 0.14) 0px 0px 0px 1px inset", ico: this.props.plainIcon ? "26px" : "18px", icoOp: this.props.plainIcon && !open ? 0.3 : 1,
+        ring: (this.props.plainIcon ?? true) ? "none" : "rgba(16, 22, 40, 0.14) 0px 0px 0px 1px inset", ico: (this.props.plainIcon ?? true) ? "26px" : "18px", icoOp: (this.props.plainIcon ?? true) && !open ? 0.3 : 1,
         iconInk: open ? "var(--accent)" : "var(--oh-ink)", rows: open ? "1fr" : "0fr", aOp: open ? 1 : 0, onClick: () => this.setState({ faq: o === i ? -1 : i }) }; }) };
   }
 }

@@ -308,11 +308,6 @@ class Component extends DCLogic {
     const a = this.state.howStep || 0;
     return { howItems: H.map((h, i) => ({ n: "0" + (i + 1), title: h[0], body: h[1], op: i === a ? 1 : 0.42, bar: i === a ? "100%" : "0%", onClick: () => { if (this.state.howStep !== i) this.setState({ howStep: i }); } })), howIcon: H[a][2], howTitle: H[a][0], howBody: H[a][1], howAnim: "v5in" + (a % 2) };
   }
-  faqVals() {
-    const Q = [["Do we have to replace Dentrix, Eaglesoft or Open Dental?","No. The platform works alongside them. Your practice management software keeps running scheduling and clinical, and nothing you use today gets switched off."],["What does it cost?","It depends on your number of locations and the modules you use. Founding practices lock in pricing that stays. We share exact numbers on the demo call, not after five emails."],["Is it HIPAA compliant, and will you sign a BAA?","Yes, and yes. We sign a BAA with every practice. HIPAA compliance is continuously monitored through Drata as we work toward SOC 2, and security is managed by our partner TaaSPAK."],["How long does setup take?","About a week. Smart Import brings in your data, and our team onboards every founding practice personally."],["Will my team actually use it?","It’s built around the rhythm they already run: Daily Huddle, My Day, End of Day. Each person sees only their own list, so it replaces group texts and spreadsheets instead of adding another tool."],["Does it work for more than one location?","Yes. It was built inside a two-practice group and is designed for independent practices and groups of 1 to 10 locations."],["Who owns the data?","You do. Clinical and scheduling records stay in your PMS. We work with the operational layer, and you can export your data at any time."]];
-    const o = this.state.faq == null ? 0 : this.state.faq;
-    return { faqItems: Q.map((x, i) => { const open = o === i; return { q: x[0], a: x[1], n: String(i + 1).padStart(2, "0"), open, rot: open ? "rotate(45deg)" : "rotate(0deg)", iconInk: open ? "var(--accent)" : "var(--oh-ink)", rows: open ? "1fr" : "0fr", aOp: open ? 1 : 0, rowBg: open ? "radial-gradient(60% 120% at 100% 0%, color-mix(in srgb, var(--accent) 10%, transparent) 0%, transparent 70%), rgba(255,255,255,.82)" : "rgba(255,255,255,.42)", rowBorder: open ? "rgba(255,255,255,.95)" : "transparent", rowShadow: open ? "0 24px 60px rgba(14,22,54,.08)" : "0 0 0 rgba(0,0,0,0)", onClick: () => this.setState({ faq: o === i ? -1 : i }) }; }) };
-  }
   v2Vals() {
     const r = (this.state.role ?? 0) < 0 ? 0 : (this.state.role ?? 0);
     const V = [["Owner", [["Collections", "this month", "$84,210"], ["Net production", "vs. last month", "+4.1%"], ["Budget used", "on plan", "68%"]]], ["Office manager", [["Claims resolved", "12 still open", "74%"], ["Orders pending", "2 rush", "5"], ["Huddle items", "3 flagged", "9"]]], ["Team lead", [["Training complete", "4 due", "92%"], ["Tasks today", "11 done", "18"], ["Needs attention", "2 overdue", "3"]]]][r];
@@ -425,7 +420,7 @@ class Component extends DCLogic {
     const key = this.paletteKey();
     const on = {}, off = {};
     return {
-      ...this.v2Vals(), ...this.testiVals(), ...this.faqVals(), ...this.howVals(), ...this.insideVals(), ...this.roleExtra(),
+      ...this.v2Vals(), ...this.testiVals(), ...this.howVals(), ...this.insideVals(), ...this.roleExtra(),
       palette: key, theme: s.theme, fontKeyVal: this.fontKey(),
       paletteLabel: this.labelOf(key),
       pickerOpen: s.pickerOpen, pickerChevron: s.pickerOpen ? "rotate(180deg)" : "rotate(0deg)",

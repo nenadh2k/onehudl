@@ -1,63 +1,205 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module grid</title>
 <script src="./support.js"></script>
+<script>/* Standalone (Components page): follow the system theme like the pages do. Inside a page this head is not used. */(function(){function a(){var m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)");function s(){document.body.setAttribute("data-theme",m&&m.matches?"dark":"light")}s();m&&m.addEventListener("change",s)}if(document.body)a();else document.addEventListener("DOMContentLoaded",a)})();</script>
 </head>
 <body>
 <x-dc><helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&amp;display=block">
 <link rel="stylesheet" href="onehudl.css">
 </helmet>
 
-<section style="scroll-margin-top:80px;position:relative;overflow:hidden;isolation:isolate;padding:{{ tn.pad }};background:{{ tn.bg }};--ink:{{ tn.ink }};--sub:{{ tn.sub }}" id="{{ sid }}" data-sec="modgrid" data-tone="{{ tn.mode }}" data-band="{{ tn.band }}">
-  <span style="inset:0;display:none;position:absolute;z-index:-1;pointer-events:none;background:{{ tn.glow }}" aria-hidden="true"></span>
+<section style="padding:{{ pad }};scroll-margin-top:80px;position:relative;overflow:hidden;isolation:isolate" id="{{ sid }}" data-sec="modgrid">
+  <div style="inset:0;display:none;position:absolute;z-index:-1;overflow:hidden;pointer-events:none" aria-hidden="true">
+    <span style="left:50%;top:416px;width:min(1100px,110vw);height:720px;transform:translate(-50%,-50%);display:block;position:absolute;border-radius:50%;background-image:var(--b5);filter:blur(20px);opacity:var(--x1)"></span>
+    <span style="left:-10%;top:484px;width:48%;height:660px;display:block;position:absolute;border-radius:50%;background-image:radial-gradient(closest-side, rgba(239, 132, 86, 0.1), rgba(0, 0, 0, 0) 70%);filter:blur(40px);animation:auroraB 24s ease-in-out infinite alternate;opacity:var(--x1)"></span>
+    <span style="right:-10%;top:110px;width:44%;height:614px;display:block;position:absolute;border-radius:50%;background-image:radial-gradient(closest-side, rgba(31, 154, 168, 0.1), rgba(0, 0, 0, 0) 70%);filter:blur(40px);animation:auroraA 20s ease-in-out infinite alternate;opacity:var(--x1)"></span>
+    <span style="left:0;right:0;top:0;height:1096px;display:block;position:absolute;background-image:var(--b6);background-size:22px 22px;opacity:0.55;mask-image:radial-gradient(70% 60% at 50% 55%, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 80%);-webkit-mask-image:radial-gradient(70% 60% at 50% 55%, rgb(0, 0, 0) 0%, rgba(0, 0, 0, 0) 80%)"></span>
+  </div>
   <div style="width:min(1240px,calc(100% - 44px));margin:0 auto">
+    <sc-if value="{{ wheel }}" hint-placeholder-val="{{ false }}"><div style="left:50%;width:100vw;margin-left:-50vw;height:320px;margin-top:-70px;margin-bottom:-28px;position:relative;overflow:hidden;mask-image:radial-gradient(64% 250px at 50% 70px, rgb(0, 0, 0) 52%, rgba(0, 0, 0, 0) 100%);-webkit-mask-image:radial-gradient(64% 250px at 50% 70px, rgb(0, 0, 0) 52%, rgba(0, 0, 0, 0) 100%);pointer-events:none" aria-hidden="true" data-wheel-band="" ref="{{ bandRef }}">
+      <sc-for list="{{ wheelTiles }}" as="w" hint-placeholder-count="0">
+        <span style="left:50%;top:0;width:88px;height:88px;margin:-44px 0 0 -44px;background-size:var(--b8);display:flex;position:absolute;justify-content:center;align-items:center;border-radius:24px;background-image:var(--b7);box-shadow:var(--s4);will-change:transform;background-color:var(--c5);background-position:var(--b9);background-repeat:var(--b10);background-clip:var(--b11);background-origin:var(--b12);background-attachment:var(--b13);background-blend-mode:var(--b14);opacity:var(--x2);background-position-x:var(--b15);background-position-y:var(--b15);-webkit-background-clip:var(--b11)" data-wheel=""><span style="font-size:34px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;color:var(--c6);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">{{ w.icon }}</span></span>
+      </sc-for>
+    </div></sc-if>
     <div style="display:flex;position:relative;flex-direction:column;align-items:center;text-align:center" data-seq="" data-delay="120">
-      <span style="width:fit-content;gap:8px;padding:0px;font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;transform:none;border-radius:0px;display:flex;align-items:center;color:var(--c7);font-weight:500;text-transform:uppercase" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c2);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:center;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;flex-shrink:0;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>{{ eyebrow }}</span>
-      <h2 style="margin:16px 0 0;max-width:900px;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;transform:none;font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;color:var(--c9)">{{ title }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c10)">{{ highlight }}</span></h2>
-      <sc-if value="{{ hasSub }}" hint-placeholder-val="{{ true }}"><p style="margin:20px 0 0;max-width:620px;font-size:16px;line-height:1.65;color:#555c6a;text-wrap:balance">{{ sub }}</p></sc-if>
+      <span style="width:fit-content;gap:8px;padding:0px;font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;transform:none;border-radius:0px;display:flex;align-items:center;color:var(--c7);font-weight:500;text-transform:uppercase;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c2);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:center;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;flex-shrink:0;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>{{ eyebrow }}</span>
+      <h2 style="margin:16px 0 0;max-width:900px;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;transform:none;font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;color:var(--c9);transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))">{{ title }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c10)">{{ highlight }}</span></h2>
+      <sc-if value="{{ hasSub }}" hint-placeholder-val="{{ true }}"><p style="margin:20px 0 0;max-width:620px;font-size:18px;line-height:1.62;transform:none;color:var(--c8);text-wrap:balance;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))" data-h="pl49">{{ sub }}</p></sc-if>
     </div>
-    <div style="margin:44px auto 0;max-width:960px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;display:grid">
-      <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
-        <div style="grid-template-columns:48px minmax(0,1fr);gap:14px;padding:10px 16px 10px 10px;transform-origin:50% 0;display:grid;position:relative;align-items:center;overflow:hidden;border:1px solid var(--c188);border-radius:18px;background-color:var(--c29);box-shadow:var(--s5);backdrop-filter:blur(22px) saturate(1.8);transition:background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;--tint:{{ it.g2 }};--op:{{ it.op }};--hv1:{{ it.hv1 }};--hv2:{{ it.hv2 }};--hvb:{{ it.hvb }};animation:{{ it.anim }};opacity:{{ it.op }}" style-hover="background-color:var(--c35);background-image:var(--b112);box-shadow:var(--s90);transform:var(--x50)">
-          <span style="width:48px;height:48px;flex:0 0 auto;display:flex;position:relative;justify-content:center;align-items:center;overflow:hidden;border-radius:14px;background-color:var(--c13);box-shadow:var(--s6)"><span style="font-size:22px;line-height:1;letter-spacing:normal;display:block;position:relative;z-index:1;flex-shrink:0;color:var(--c6);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">{{ it.icon }}</span></span>
-          <span style="gap:2px;min-width:0;display:flex;flex-direction:column">
-            <strong style="font-size:14px;line-height:1.3;letter-spacing:-.01em;display:block;color:var(--c9);font-family:Sora, sans-serif;font-weight:500">{{ it.title }}</strong>
-            <span style="font-size:13px;line-height:1.45;display:block;color:var(--c16);text-wrap:pretty">{{ it.body }}</span>
+    <div style="margin:44px auto 0;max-width:960px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;display:grid" ref="{{ modsGridRef }}">
+      <sc-for list="{{ allMods }}" as="m" hint-placeholder-count="9">
+        <div style="grid-template-columns:48px minmax(0,1fr);gap:14px;padding:10px 16px 10px 10px;transform-origin:50% 0;display:grid;position:relative;align-items:center;overflow:hidden;border:1px solid var(--c11);border-radius:18px;background-image:var(--b16);box-shadow:var(--s5);backdrop-filter:blur(22px) saturate(1.8);transition:transform 0.7s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1), background 0.7s;--tint:{{ m.g2 }};--op:{{ m.op }};--hv1:{{ m.hv1 }};--hv2:{{ m.hv2 }};--hvb:{{ m.hvb }};animation:{{ m.anim }};opacity:{{ m.op }}" onPointerMove="{{ modMove }}" style-before="content:&quot;&quot;;display:block;position:absolute;border-radius:inherit;opacity:0;color:var(--c12);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;transition:opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);background-image:radial-gradient(420px circle at var(--mx,50%) var(--my,50%), rgba(255,255,255,.7), transparent 60%);top:0px;right:0px;bottom:0px;left:0px" style-after="content:&quot;&quot;;display:block;position:absolute;border-radius:inherit;opacity:0;mask-image:linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px);mask-size:auto, auto;mask-position:0% 0%, 0% 0%;mask-repeat:repeat, repeat;-webkit-mask-image:linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px), linear-gradient(rgb(0, 0, 0) 0px, rgb(0, 0, 0) 0px);-webkit-mask-size:auto, auto;-webkit-mask-position:0% 0%, 0% 0%;-webkit-mask-repeat:repeat, repeat;mask-composite:exclude, add;-webkit-mask-composite:exclude, add;mask-clip:content-box, border-box;-webkit-mask-clip:content-box, border-box;mask-origin:content-box, border-box;-webkit-mask-origin:content-box, border-box;mask-mode:match-source, match-source;color:var(--c12);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;transition:opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1);background-image:radial-gradient(240px circle at var(--mx,50%) var(--my,50%), rgba(16,22,40,.16), transparent 70%);top:0px;right:0px;bottom:0px;left:0px;padding:1px" style-hover="box-shadow:var(--s3);transform:translate(0px, -2px) scale(1, 1)" data-h="pl52" data-see-cell="">
+          <sc-if value="{{ m.vMono }}" hint-placeholder-val="{{ true }}"><span data-wk-tile="" style="width:48px;height:48px;flex:0 0 auto;display:flex;position:relative;z-index:1;justify-content:center;align-items:center;overflow:hidden;border-radius:14px;background-color:var(--c13);box-shadow:var(--s6)"><span style="font-size:22px;line-height:1;letter-spacing:normal;display:block;position:relative;z-index:1;flex-shrink:0;color:var(--c6);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;transition:color 0.3s, -webkit-text-fill-color 0.3s" class="ms" data-wk-ico="">{{ m.icon }}</span></span></sc-if>
+            <sc-if value="{{ m.vTint }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;background:{{ m.soft }}"><span style="font-size:22px;color:{{ m.ink }}" class="ms">{{ m.icon }}</span></span></sc-if>
+            <sc-if value="{{ m.vInk }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#2a2838,#15151f);box-shadow:inset 0 1px 0 rgba(255,255,255,.14), 0 6px 14px -6px rgba(16,16,30,.4)"><span style="font-size:22px;color:#ffffff" class="ms">{{ m.icon }}</span></span></sc-if>
+            <sc-if value="{{ m.vGrad }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(145deg, {{ m.g1 }}, {{ m.g2 }});box-shadow:inset 0 1px 0 rgba(255,255,255,.4), 0 8px 18px -8px {{ m.g2 }}"><span style="position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg, rgba(255,255,255,.28), transparent)" aria-hidden="true"></span><span style="position:relative;font-size:22px;color:#ffffff;font-variation-settings:'FILL' 1" class="ms">{{ m.icon }}</span></span></sc-if>
+            <sc-if value="{{ m.vRing }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;border:1.5px solid transparent;background:linear-gradient(#ffffff,#ffffff) padding-box, linear-gradient(140deg, {{ m.g1 }}, {{ m.g2 }}) border-box;box-shadow:0 6px 14px -8px {{ m.g2 }}"><span style="font-size:22px;color:{{ m.ink }}" class="ms">{{ m.icon }}</span></span></sc-if>
+            <sc-if value="{{ m.vDuo }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;background:#ffffff;box-shadow:0 0 0 1px rgba(16,22,40,.06), 0 6px 14px -8px rgba(16,22,40,.16)"><span style="position:absolute;right:10px;bottom:10px;width:16px;height:16px;border-radius:50%;background:{{ m.soft }}" aria-hidden="true"></span><span style="position:relative;font-size:24px;color:{{ m.ink }};font-variation-settings:'FILL' 1" class="ms">{{ m.icon }}</span></span></sc-if>
+            <sc-if value="{{ m.vNum }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:transparent;box-shadow:inset 0 0 0 1px rgba(16,22,40,.12)"><span style="font-family:'Sora',sans-serif;font-size:14px;font-weight:600;letter-spacing:.02em;color:initial">{{ m.num }}</span></span></sc-if>
+            <sc-if value="{{ m.vLine }}" hint-placeholder-val="{{ false }}"><span style="position:relative;width:48px;height:48px;flex:0 0 auto;border-radius:14px;display:flex;align-items:center;justify-content:center;background:transparent"><span style="font-size:26px;color:initial;font-variation-settings:'wght' 300" class="ms">{{ m.icon }}</span></span></sc-if>
+          <span style="gap:2px;min-width:0;display:flex;position:relative;z-index:1;flex-direction:column">
+            <strong style="font-size:14px;line-height:1.3;letter-spacing:-.01em;display:block;font-family:Sora, sans-serif;font-weight:500">{{ m.title }}</strong>
+            <span style="font-size:13px;line-height:1.45;display:block;color:var(--c16);text-wrap:pretty">{{ m.body }}</span>
           </span>
         </div>
       </sc-for>
     </div>
-    <sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}"><div style="margin-top:40px;display:flex;justify-content:center"><a style="gap:6px;font-size:14px;display:flex;align-items:center;color:var(--c9);font-weight:600;cursor:pointer" href="{{ linkHref }}">{{ linkLabel }}<span style="font-size:18px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">arrow_forward</span></a></div></sc-if>
+    <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ false }}"><div style="margin-top:40px;display:flex;justify-content:center;position:var(--x3);z-index:var(--x4)">
+      <button style="gap:8px;height:52px;padding:0 28px;font-size:14px;line-height:inherit;display:flex;align-items:center;border-width:0px;border-style:none;border-radius:1000px;background-color:var(--c17);font-weight:600;text-align:center;cursor:pointer;appearance:none;-webkit-appearance:none;transition:background 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);position:var(--x3);z-index:var(--x4);box-shadow:var(--s7)" type="button" onClick="{{ toggleMods }}" style-hover="background-color:var(--c1)" style-active="transform:translate(0px, 0px) scale(0.96, 0.96)">{{ modsLabel }}<span style="font-size:18px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);transform:{{ modsRot }}" class="ms">expand_more</span></button>
+    </div></sc-if>
+    <sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}"><div style="margin-top:40px;display:flex;justify-content:center;position:var(--x3);z-index:var(--x4)">
+      <a style="gap:8px;height:52px;padding:0 28px;font-size:14px;line-height:inherit;display:flex;align-items:center;border-width:0px;border-style:none;border-radius:1000px;background-color:var(--c17);font-weight:600;text-align:center;cursor:pointer;appearance:none;-webkit-appearance:none;transition:background 0.3s, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);position:var(--x3);z-index:var(--x4);box-shadow:var(--s7)" href="{{ linkHref }}" style-hover="background-color:var(--c1)" style-active="transform:translate(0px, 0px) scale(0.96, 0.96)">{{ linkLabel }}<span style="font-size:18px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">arrow_forward</span></a>
+    </div></sc-if>
   </div>
 </section>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":720}}'>
-/* Shared module card grid, the cards from Platform "Every tool a practice runs on". items: [{icon, title, body}].
-   tone: plain | pearl | graphite | mist. Platform keeps its own section (wheel, show-all toggle), with the same card markup. */
+<script type="text/x-dc" data-dc-script data-props='{"sid": {"editor": "text", "default": "allmodules", "tsType": "string"}, "eyebrow": {"editor": "text", "default": "All modules", "tsType": "string"}, "title": {"editor": "text", "default": "Every tool a practice runs on.", "tsType": "string"}, "highlight": {"editor": "text", "default": "One login.", "tsType": "string"}, "sub": {"editor": "text", "default": "Finance, insurance, team, compliance and training, connected in one workspace that runs alongside your PMS.", "tsType": "string"}, "items": {"editor": null, "tsType": "{icon:string,title:string,body:string}[]"}, "limit": {"editor": "int", "default": 9, "min": 3, "max": 30, "tsType": "number"}, "wheel": {"editor": "enum", "options": ["auto", "on", "off"], "default": "auto", "tsType": "string"}, "iconStyle": {"editor": "enum", "options": ["Mono", "Tinted", "Ink", "Line", "Gradient", "Ring", "Duotone", "Number"], "default": "Mono", "tsType": "string"}, "pad": {"editor": "text", "default": "124px 0 88px", "tsType": "string"}, "linkLabel": {"editor": "text", "default": "", "tsType": "string"}, "linkHref": {"editor": "text", "default": "", "tsType": "string"}, "moreLabel": {"editor": null, "tsType": "string"}, "lessLabel": {"editor": null, "tsType": "string"}, "$preview": {"width": 1440, "height": 1240}}'>
+/* The one module grid for the whole site (Platform "All modules" design): icon wheel, piano entrance, pointer glow,
+   "See all" drawer. Pages pass their own copy and items [{icon,title,body}]; with no items it shows the 22 platform modules.
+   wheel "auto" shows the icon wheel only when the list is longer than the limit (the full catalog). */
 class Component extends DCLogic {
-  TONES() {
-    const P = "120px 0", L = { bg: "transparent", ink: "#101628", sub: "#555c6a", glow: "none", pad: "24px 0 120px", mode: "light", band: "off" };
+  state = { modsOpen: false };
+  DEF() { return [{"title": "Owner Report", "body": "Collections, production and goals at a glance.", "icon": "monitoring"}, {"title": "Dashboard", "body": "Every number that matters, on one screen.", "icon": "dashboard"}, {"title": "Daily Huddle", "body": "A ten-minute morning brief, prepared for you.", "icon": "groups"}, {"title": "My Day", "body": "Each person’s tasks and priorities for today.", "icon": "today"}, {"title": "Smart Schedule", "body": "Production goals mapped onto the schedule.", "icon": "event_available"}, {"title": "Smart Import", "body": "Pulls data from your PMS automatically.", "icon": "cloud_sync"}, {"title": "Denial Tracker", "body": "Catch denied claims and assign the fix.", "icon": "gpp_maybe"}, {"title": "Insurance Portal", "body": "Eligibility and claims behind one login.", "icon": "verified_user"}, {"title": "Narrative Library", "body": "Proven claim narratives, ready to send.", "icon": "description"}, {"title": "End of Day", "body": "Close out, reconcile and hand off in minutes.", "icon": "task_alt"}, {"title": "Pager", "body": "The right person, the right room, confirmed.", "icon": "notifications_active"}, {"title": "Messages", "body": "Team chat tied to patients and tasks.", "icon": "forum"}, {"title": "Lab Tracker", "body": "Every case, due date and lab in one list.", "icon": "biotech"}, {"title": "Inventory", "body": "Supplies, reorders and vendor spend.", "icon": "inventory_2"}, {"title": "Insurance Directory", "body": "Payer contacts, rules and fee notes.", "icon": "contact_phone"}, {"title": "Compliance", "body": "Licenses, renewals and audits on schedule.", "icon": "fact_check"}, {"title": "OSHA", "body": "Safety logs and training, always current.", "icon": "health_and_safety"}, {"title": "HIPAA", "body": "Privacy policies, logs and sign-offs tracked.", "icon": "lock"}, {"title": "Patient Intake Form", "body": "Digital forms that land clean in your records.", "icon": "assignment_ind"}, {"title": "Aesthetic Analysis Tracker", "body": "Cosmetic cases from consult to result.", "icon": "auto_awesome"}, {"title": "How the Day Works", "body": "The playbook for how your office runs.", "icon": "menu_book"}, {"title": "Dental Academy", "body": "Training paths for every role.", "icon": "school"}]; }
+  items() { const I = this.props.items; return (Array.isArray(I) && I.length) ? I.map(x => Array.isArray(x) ? { title: x[0], body: x[1], icon: x[2] } : x) : this.DEF(); }
+  limit() { const n = +this.props.limit; return n > 0 ? n : 9; }
+  wheelOn() { const w = this.props.wheel ?? "auto"; return w === "on" || w === true || (w === "auto" && this.items().length > this.limit()); }
+  componentWillUnmount() { if (this._wheelRaf) cancelAnimationFrame(this._wheelRaf); this._wheelRaf = null; if (this._modsIO) this._modsIO.disconnect(); const G = this._wheelG; if (G) { if (G.io) G.io.disconnect(); if (G.sc) window.removeEventListener("scroll", G.sc); if (G.rz) window.removeEventListener("resize", G.rz); } }
+  _wheelStart() {
+    if (this._wheelRaf) return;
+    const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const t0 = performance.now();
+    /* layout is measured only on find/resize (never per frame); the loop runs only while the band is near the viewport */
+    const G = this._wheelG || (this._wheelG = { band: null, els: null, vis: false, W: 0, left: 0, width: 0, docTop: 0, h: 0, f: 0 });
+    const measure = () => { const b = G.band; if (!b || !b.isConnected) return; const r = b.getBoundingClientRect(); G.W = b.clientWidth; G.left = r.left; G.width = r.width; G.h = r.height; G.sy = window.scrollY; G.vh = window.innerHeight || 800; G.docTop = r.top + G.sy; G.els = b.querySelectorAll("[data-wheel]"); };
+    if (!G.sc) { G.sc = () => { G.sy = window.scrollY; }; window.addEventListener("scroll", G.sc, { passive: true }); }
+    const tick = now => {
+      this._wheelRaf = 0;
+      if (!G.band || !G.band.isConnected) {
+        G.band = this._band || null;
+        if (!G.band) { this._wheelRaf = requestAnimationFrame(tick); return; }
+        measure();
+        if (G.io) G.io.disconnect();
+        G.io = new IntersectionObserver(es => { G.vis = es[es.length - 1].isIntersecting; if (G.vis) { measure(); if (!this._wheelRaf) this._wheelRaf = requestAnimationFrame(tick); } }, { rootMargin: "200px 0px" });
+        G.io.observe(G.band);
+        if (!G.rz) { G.rz = () => setTimeout(measure, 120); window.addEventListener("resize", G.rz); setTimeout(measure, 1500); setTimeout(measure, 4000); }
+        return;
+      }
+      if (!G.vis) return;
+      if (++G.f % 30 === 0 || !G.els || !G.els.length) G.els = G.band.querySelectorAll("[data-wheel]");
+      const band = G.band;
+      if (band) {
+        const els = G.els, n = els.length;
+        const W = G.W, R = Math.max(640, Math.min(1100, W * 0.62)), cy = R + 154;
+        const rect = { top: G.docTop - G.sy, left: G.left, width: G.width, height: G.h }, vh = G.vh || 800;
+        const prog = Math.max(0, Math.min(1, (vh - rect.top) / (vh + rect.height)));
+        const zoom = reduce ? 1 : 0.9 + 0.2 * Math.sin(prog * Math.PI);
+        const rot = reduce ? 0 : ((now - t0) / 1000) * 2.4 - rect.top * 0.05;
+        if (!this._wheelPtr) {
+          this._wheelPtr = { x: -9999, y: -9999 };
+          window.addEventListener("pointermove", e => { this._wheelPtr.x = e.clientX; this._wheelPtr.y = e.clientY; }, { passive: true });
+        }
+        const P = this._wheelPtr;
+        for (let i = 0; i < n; i++) {
+          let a = (i * 360 / n + rot) % 360; if (a > 180) a -= 360; if (a < -180) a += 360;
+          const r = a * Math.PI / 180, x = R * Math.sin(r), y = cy - R * Math.cos(r);
+          const el = els[i];
+          const bx = rect.left + rect.width / 2 + x, by = rect.top + y;
+          const dx = bx - P.x, dy = by - P.y, d = Math.hypot(dx, dy) || 1;
+          const nr = reduce ? 0 : Math.max(0, 1 - d / 150), near = nr * nr * (3 - 2 * nr);
+          const tgt = zoom * (1 - Math.min(1, Math.abs(a) / 120) * 0.18) * (1 + near * 0.16);
+          el.__s = (el.__s == null ? tgt : el.__s + (tgt - el.__s) * 0.09);
+          el.__n = (el.__n || 0) + (near - (el.__n || 0)) * 0.09;
+          el.style.transform = "translate(" + x.toFixed(1) + "px," + y.toFixed(1) + "px) rotate(" + (a * 0.32).toFixed(2) + "deg) scale(" + el.__s.toFixed(3) + ")";
+          el.style.filter = el.__n > 0.01 ? "brightness(" + (1 + el.__n * 0.07).toFixed(3) + ") saturate(" + (1 + el.__n * 0.18).toFixed(3) + ")" : "";
+          el.style.zIndex = el.__n > 0.2 ? "2" : "";
+          el.style.opacity = Math.abs(a) < 80 ? "1" : "0";
+        }
+      }
+      this._wheelRaf = requestAnimationFrame(tick);
+    };
+    this._wheelRaf = requestAnimationFrame(tick);
+  }  _pianoOrder(i) {
+    const L = this.limit(), n = this.items().length;
+    if (!this._pOrd || this._pOrdN !== n) { const mk = n => { const a = Array.from({ length: n }, (_, k) => k); for (let k = n - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [a[k], a[r]] = [a[r], a[k]]; } return a; }; const A = mk(Math.min(L, n)), B = mk(Math.max(0, n - L)); this._pOrd = []; A.forEach((v, k) => this._pOrd[v] = k); B.forEach((v, k) => this._pOrd[L + v] = k); this._pOrdN = n; }
+    return this._pOrd[i] ?? 0;
+  }
+    modVals() {
+    const L = this.limit(), wheelOn = this.wheelOn();
+    if (wheelOn && !this._wheelRaf && typeof requestAnimationFrame !== "undefined") setTimeout(() => this._wheelStart(), 0);
+    const M = this.items();
+    const C = ["#7556ec","#ef8456","#1f9aa8"];
+    const phone = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:760px)").matches;
+    const open = !!this.state.modsOpen || phone, shown = open ? M : M.slice(0, L);
+    const tb = c => "radial-gradient(80% 80% at 28% 18%, color-mix(in srgb, " + c + " 55%, #ffffff), transparent 62%), linear-gradient(150deg, " + c + ", color-mix(in srgb, " + c + " 52%, #121218))";
     return {
-      plain: L,
-      pearl: { ...L, bg: "#f5f5f7", pad: P, band: "on" },
-      graphite: { mode: "dark", band: "on", bg: "linear-gradient(160deg,#3a2d7a 0%,#2e2563 50%,#231c4d 100%)", ink: "#ffffff", sub: "rgba(255,255,255,.66)", pad: P,
-        glow: "radial-gradient(60% 55% at 100% 0%, rgba(150,172,255,.26), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(117,86,236,.24), transparent 70%)" },
-      mist: { ...L, band: "on", bg: "linear-gradient(180deg,#f4f1fb 0%,#efeaf9 100%)", pad: P, glow: "radial-gradient(50% 60% at 50% 0%, rgba(255,255,255,.9), transparent 70%)" }
+      wheelTiles: Array.from({ length: 24 }, (_, i) => ({ icon: M[i % M.length].icon, bg: tb(C[i % 3]) })),
+      allMods: shown.map((m, i) => { const c = C[i % 3]; const j = this._pianoOrder(i); const T3 = [["#efecfa","#4b34b8","#8f7be0","#5a3fc4"],["#fdefe7","#b8501d","#f4a27c","#e0703f"],["#e6f4f5","#137783","#5cc2cc","#1f8f9c"]][i % 3]; const IS = this.props.iconStyle ?? "Mono"; return { soft: T3[0], ink: T3[1], g1: T3[2], g2: T3[3], hv1: T3[0], hv2: "rgba(255,255,255,.85)", hvb: T3[2], num: String(i + 1).padStart(2, "0"), vMono: IS === "Mono", vTint: IS === "Tinted", vInk: IS === "Ink", vLine: IS === "Line", vGrad: IS === "Gradient", vRing: IS === "Ring", vDuo: IS === "Duotone", vNum: IS === "Number", title: m.title, body: m.body, icon: m.icon, op: !open && M.length > L && i >= L - 3 ? .36 : 1, anim: ((this.state.modsRun || 0) % 2 ? "pianoKeyB" : "pianoKey") + " .8s cubic-bezier(.22,1,.36,1) " + (((i < L ? 0 : L) + j) * 55) + "ms both " + (this.state.modsIn ? "running" : "paused"), 
+        tileBg: "radial-gradient(80% 80% at 28% 18%, color-mix(in srgb, " + c + " 55%, #ffffff), transparent 62%), linear-gradient(150deg, " + c + ", color-mix(in srgb, " + c + " 52%, #121218))" }; }),
+      modsLabel: open ? (this.props.lessLabel ?? "Show fewer") : (this.props.moreLabel ?? ("See all " + M.length + " modules")), modsRot: open ? "rotate(180deg)" : "rotate(0deg)",
+      modsGridRef: this._modsRef || (this._modsRef = el => { if (el) this._modsGrid = el; if (this._modsIO) this._modsIO.disconnect(); if (!el || typeof IntersectionObserver === "undefined") { if (el) this.setState({ modsIn: true }); return; } this._modsIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { this.setState({ modsIn: true }); this._modsIO.disconnect(); } }, { threshold: .2 }); this._modsIO.observe(el); }),
+      modMove: this._modMove || (this._modMove = e => { const el = e.currentTarget, r = el.getBoundingClientRect(); el.style.setProperty("--mx", (e.clientX - r.left) + "px"); el.style.setProperty("--my", (e.clientY - r.top) + "px"); }),
+      toggleMods: e => {
+        const sc = document.scrollingElement || document.documentElement, y = sc.scrollTop, opening = !this.state.modsOpen;
+        const btn = e && e.currentTarget, top0 = btn ? btn.getBoundingClientRect().top : 0;
+        const grid = this._modsGrid, reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!opening && grid && !reduce && !this._modsClosing) {
+          /* gentle collapse: extra cards fade and sink in reverse order while the grid height eases up, then the real state change happens */
+          this._modsClosing = true;
+          const kids = Array.from(grid.children), gt = grid.getBoundingClientRect().top;
+          const keep = kids.slice(0, L), extra = kids.slice(L);
+          const target = Math.max.apply(null, keep.map(k => k.getBoundingClientRect().bottom)) - gt;
+          grid.style.alignContent = "start"; grid.style.gridAutoRows = "max-content"; grid.style.height = grid.offsetHeight + "px"; grid.style.transition = "height .7s cubic-bezier(.22,1,.36,1)"; grid.style.overflow = "hidden";
+          extra.forEach((k, n) => { k.style.animation = "none"; k.style.transition = "opacity .4s ease " + ((extra.length - n) * 18) + "ms, transform .5s cubic-bezier(.22,1,.36,1) " + ((extra.length - n) * 18) + "ms"; });
+          void grid.offsetHeight;
+          extra.forEach(k => { k.style.opacity = "0"; k.style.transform = "translateY(-14px) scale(.96)"; });
+          grid.style.height = target + "px";
+          setTimeout(() => {
+            this.setState(s => ({ modsOpen: false }));
+            setTimeout(() => { grid.style.height = ""; grid.style.transition = ""; grid.style.overflow = ""; grid.style.alignContent = ""; grid.style.gridAutoRows = ""; this._modsClosing = false; }, 60);
+          }, 720);
+          return;
+        }
+        if (this._modsClosing) return;
+        if (opening && grid && !reduce) {
+          /* drawer open: the first cards stay put, the grid eases taller, only the new cards animate in */
+          this._modsClosing = true;
+          const h0 = grid.offsetHeight;
+          grid.style.alignContent = "start"; grid.style.gridAutoRows = "max-content"; grid.style.height = h0 + "px"; grid.style.overflow = "hidden"; grid.style.transition = "none";
+          this.setState({ modsOpen: true }, () => {
+            grid.style.height = "auto";
+            const h1 = grid.offsetHeight;
+            grid.style.height = h0 + "px";
+            void grid.offsetHeight;
+            grid.style.setProperty("transition", "height .8s cubic-bezier(.22,1,.36,1)", "important");
+            grid.style.height = h1 + "px";
+            setTimeout(() => { grid.style.height = ""; grid.style.transition = ""; grid.style.overflow = ""; grid.style.alignContent = ""; grid.style.gridAutoRows = ""; this._modsClosing = false; keep(); }, 840);
+          });
+          const keep = () => { if (Math.abs(sc.scrollTop - y) > 1) sc.scrollTop = y; };
+          const de = document.documentElement, bd = document.body, oa = [de.style.overflowAnchor, bd.style.overflowAnchor];
+          de.style.overflowAnchor = "none"; bd.style.overflowAnchor = "none";
+          const t0 = performance.now(), hold = () => { keep(); if (performance.now() - t0 < 950) requestAnimationFrame(hold); else { de.style.overflowAnchor = oa[0]; bd.style.overflowAnchor = oa[1]; } };
+          requestAnimationFrame(hold);
+          return;
+        }
+        this.setState(s => ({ modsOpen: !s.modsOpen }));
+        /* expand downward without the page jumping: opening keeps the scroll position, closing keeps the button where it was */
+        const fix = () => { if (opening) { if (Math.abs(sc.scrollTop - y) > 1) sc.scrollTop = y; } else if (btn && btn.isConnected) { const d = btn.getBoundingClientRect().top - top0; if (Math.abs(d) > 1) sc.scrollTop += d; } };
+        [0, 16, 48, 120, 300, 700].forEach(t => setTimeout(fix, t));
+      }
     };
   }
-  tone(fallback) {
-    const t = this.props.tone, T = this.TONES();
-    const base = (t && typeof t === "object") ? t : (T[t] || T[fallback]);
-    return this.props.pad ? { ...base, pad: this.props.pad } : base;
-  }
   renderVals() {
-    const p = this.props, tn = this.tone("plain");
-    return { sid: p.sid ?? "modules-grid", tn, cls: tn.mode === "dark" ? "sr-dark" : "",
+    const p = this.props, M = this.items(), L = this.limit(), phone = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(max-width:760px)").matches;
+    const sub = p.sub ?? "Finance, insurance, team, compliance and training, connected in one workspace that runs alongside your PMS.";
+    return { ...this.modVals(),
+      sid: p.sid ?? "allmodules", pad: p.pad ?? "124px 0 88px",
       eyebrow: p.eyebrow ?? "All modules", title: p.title ?? "Every tool a practice runs on.", highlight: p.highlight ?? "One login.",
-      sub: p.sub ?? "", hasSub: !!p.sub,
-      items: (p.items || []).map((m, i) => { const T3 = [["#efecfa","#4b34b8","#8f7be0","#5a3fc4"],["#fdefe7","#b8501d","#f4a27c","#e0703f"],["#e6f4f5","#137783","#5cc2cc","#1f8f9c"]][i % 3];
-        return { ...m, g2: T3[3], hv1: T3[0], hv2: "rgba(255,255,255,.85)", hvb: T3[2], op: 1, anim: "none" }; }),
-      linkLabel: p.linkLabel || "", linkHref: p.linkHref || "#", hasLink: !!p.linkLabel };
+      sub, hasSub: !!sub,
+      wheel: this.wheelOn(), bandRef: this._bandRefFn || (this._bandRefFn = el => { this._band = el; }),
+      hasMore: M.length > L && !phone, hasLink: !!p.linkLabel && !(M.length > L), linkLabel: p.linkLabel || "", linkHref: p.linkHref || "#" };
   }
 }
 </script>
