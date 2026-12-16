@@ -52,8 +52,7 @@
       n.classList.add('reveal'); fresh.push(n);
       var d = n.getAttribute('data-delay'); if (d) n.style.setProperty('--d', d + 'ms');
     });
-    var hd = document.querySelector('header.v3head');
-    if (hd && !hd.classList.contains('rv-down')) { hd.classList.add('reveal', 'rv-down'); requestAnimationFrame(function () { requestAnimationFrame(function () { show(hd); }); }); }
+    /* header entrance runs in onehudl.css (ohHdrIn): hiding it here after it painted made it blink */
     fresh.forEach(watch);
   }
 

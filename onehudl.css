@@ -2543,3 +2543,26 @@ img,svg{vertical-align:middle}
 @media (max-width: 840px){
 [data-h="on40"]{grid-template-columns:minmax(0px, 1fr) !important}
 }
+/* Shared components (header, announce bar, footer…) load a moment after the page: keep their placeholder box invisible instead of a grey outlined block */
+html:not(.sc-dc-streaming) .sc-host>.sc-placeholder{background:transparent;border-color:transparent}
+/* Header entrance: one fade + slide when it is inserted, no hide-then-show */
+@keyframes ohHdrIn{from{opacity:0;transform:translate3d(0,-18px,0);filter:blur(12px)}to{opacity:1;transform:none;filter:blur(0)}}
+header.v3head{animation:ohHdrIn 1.1s cubic-bezier(.16,1,.3,1) backwards}
+@media (prefers-reduced-motion: reduce){header.v3head{animation:none}}
+/* Before the page script sets data-theme: paint the right background at once (no white or grey flash) */
+html{background:#fff}
+body:not([data-theme]){background:#fff}
+@media (prefers-color-scheme: dark){html{background:#111116;color-scheme:dark}body:not([data-theme]){background:#111116}}
+/* Sticky header with hide-on-scroll-down / show-on-scroll-up.
+   The header sits inside its component box, which is only as tall as the header, so the box itself is made sticky. */
+.sc-host[data-sc-name="SiteHeader"],.sc-host:has(> header.v3head){position:sticky;top:0;z-index:50}
+header.v3head{transition:transform .5s cubic-bezier(.16,1,.3,1),background-color .35s ease,box-shadow .35s ease,border-color .35s ease !important}
+header.v3head.hdr-hide{transform:translate3d(0,-110%,0) !important}
+@media (prefers-reduced-motion: reduce){header.v3head{transition:none !important}}
+/* Scrolled header edge: keep a 1px bottom border slot at all times (no 1px jump when the line appears),
+   and when the header hides, move it far enough that its shadow does not peek in at the top */
+header.v3head{border-bottom:1px solid transparent}
+header.v3head.hdr-hide{transform:translate3d(0,calc(-100% - 40px),0) !important;box-shadow:none !important}
+/* At the very top of the screen the glass top-highlight reads as a stray line: keep only the soft drop shadow */
+header.v3head.hdr-scrolled[data-h="hd0"]{box-shadow:rgba(27,20,52,.25) 0 10px 30px -20px !important}
+[data-theme="dark"] header.v3head.hdr-scrolled[data-h="hd0"]{box-shadow:rgba(0,0,0,.6) 0 12px 30px -18px !important}
