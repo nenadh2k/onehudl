@@ -1235,6 +1235,8 @@
   --c292:rgba(255, 255, 255, 0.78);
 }
 
+/* Material Symbols Rounded, trimmed to the icons and axes this site uses (FILL 0-1, wght 300-600, opsz 24, GRAD 0). Replaces the full Google Fonts file. */
+@font-face{font-family:'Material Symbols Rounded';font-style:normal;font-weight:300 600;font-display:block;src:url("assets/img/2cbc27bec8c9e53dd656cf7a53000760.woff2") format('woff2')}
 @font-face{font-family:'Material Symbols Rounded Local';font-style:normal;font-weight:100 700;font-display:block;src:url("assets/img/79d041290119a08a4be08eed66133f8a.woff2") format('woff2')}
 
 *,*::before,*::after{box-sizing:border-box}
