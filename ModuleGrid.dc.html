@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc><helmet>
+<link rel="stylesheet" href="assets/fonts/material-symbols.css">
+<link rel="stylesheet" href="onehudl.css">
+</helmet>
+
+<section style="scroll-margin-top:80px;position:relative;overflow:hidden;isolation:isolate;padding:{{ tn.pad }};background:{{ tn.bg }};--ink:{{ tn.ink }};--sub:{{ tn.sub }}" id="{{ sid }}" data-sec="modgrid" data-tone="{{ tn.mode }}" data-band="{{ tn.band }}">
+  <span style="inset:0;display:none;position:absolute;z-index:-1;pointer-events:none;background:{{ tn.glow }}" aria-hidden="true"></span>
+  <div style="width:min(1240px,calc(100% - 44px));margin:0 auto">
+    <div style="display:flex;position:relative;flex-direction:column;align-items:center;text-align:center" data-seq="" data-delay="120">
+      <span style="width:fit-content;gap:8px;padding:0px;font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;transform:none;border-radius:0px;display:flex;align-items:center;color:var(--c7);font-weight:500;text-transform:uppercase" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c2);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:center;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;flex-shrink:0;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>{{ eyebrow }}</span>
+      <h2 style="margin:16px 0 0;max-width:900px;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;transform:none;font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;color:var(--c9)">{{ title }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c10)">{{ highlight }}</span></h2>
+      <sc-if value="{{ hasSub }}" hint-placeholder-val="{{ true }}"><p style="margin:20px 0 0;max-width:620px;font-size:16px;line-height:1.65;color:#555c6a;text-wrap:balance">{{ sub }}</p></sc-if>
+    </div>
+    <div style="margin:44px auto 0;max-width:960px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px;display:grid">
+      <sc-for list="{{ items }}" as="it" hint-placeholder-count="6">
+        <div style="grid-template-columns:48px minmax(0,1fr);gap:14px;padding:10px 16px 10px 10px;transform-origin:50% 0;display:grid;position:relative;align-items:center;overflow:hidden;border:1px solid var(--c188);border-radius:18px;background-color:var(--c29);box-shadow:var(--s5);backdrop-filter:blur(22px) saturate(1.8);transition:background 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s;--tint:{{ it.g2 }};--op:{{ it.op }};--hv1:{{ it.hv1 }};--hv2:{{ it.hv2 }};--hvb:{{ it.hvb }};animation:{{ it.anim }};opacity:{{ it.op }}" style-hover="background-color:var(--c35);background-image:var(--b112);box-shadow:var(--s90);transform:var(--x50)">
+          <span style="width:48px;height:48px;flex:0 0 auto;display:flex;position:relative;justify-content:center;align-items:center;overflow:hidden;border-radius:14px;background-color:var(--c13);box-shadow:var(--s6)"><span style="font-size:22px;line-height:1;letter-spacing:normal;display:block;position:relative;z-index:1;flex-shrink:0;color:var(--c6);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">{{ it.icon }}</span></span>
+          <span style="gap:2px;min-width:0;display:flex;flex-direction:column">
+            <strong style="font-size:14px;line-height:1.3;letter-spacing:-.01em;display:block;color:var(--c9);font-family:Sora, sans-serif;font-weight:500">{{ it.title }}</strong>
+            <span style="font-size:13px;line-height:1.45;display:block;color:var(--c16);text-wrap:pretty">{{ it.body }}</span>
+          </span>
+        </div>
+      </sc-for>
+    </div>
+    <sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}"><div style="margin-top:40px;display:flex;justify-content:center"><a style="gap:6px;font-size:14px;display:flex;align-items:center;color:var(--c9);font-weight:600;cursor:pointer" href="{{ linkHref }}">{{ linkLabel }}<span style="font-size:18px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">arrow_forward</span></a></div></sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":720}}'>
+/* Shared module card grid, the cards from Platform "Every tool a practice runs on". items: [{icon, title, body}].
+   tone: plain | pearl | graphite | mist. Platform keeps its own section (wheel, show-all toggle), with the same card markup. */
+class Component extends DCLogic {
+  TONES() {
+    const P = "120px 0", L = { bg: "transparent", ink: "#101628", sub: "#555c6a", glow: "none", pad: "24px 0 120px", mode: "light", band: "off" };
+    return {
+      plain: L,
+      pearl: { ...L, bg: "#f5f5f7", pad: P, band: "on" },
+      graphite: { mode: "dark", band: "on", bg: "linear-gradient(160deg,#3a2d7a 0%,#2e2563 50%,#231c4d 100%)", ink: "#ffffff", sub: "rgba(255,255,255,.66)", pad: P,
+        glow: "radial-gradient(60% 55% at 100% 0%, rgba(150,172,255,.26), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(117,86,236,.24), transparent 70%)" },
+      mist: { ...L, band: "on", bg: "linear-gradient(180deg,#f4f1fb 0%,#efeaf9 100%)", pad: P, glow: "radial-gradient(50% 60% at 50% 0%, rgba(255,255,255,.9), transparent 70%)" }
+    };
+  }
+  tone(fallback) {
+    const t = this.props.tone, T = this.TONES();
+    const base = (t && typeof t === "object") ? t : (T[t] || T[fallback]);
+    return this.props.pad ? { ...base, pad: this.props.pad } : base;
+  }
+  renderVals() {
+    const p = this.props, tn = this.tone("plain");
+    return { sid: p.sid ?? "modules-grid", tn, cls: tn.mode === "dark" ? "sr-dark" : "",
+      eyebrow: p.eyebrow ?? "All modules", title: p.title ?? "Every tool a practice runs on.", highlight: p.highlight ?? "One login.",
+      sub: p.sub ?? "", hasSub: !!p.sub,
+      items: (p.items || []).map((m, i) => { const T3 = [["#efecfa","#4b34b8","#8f7be0","#5a3fc4"],["#fdefe7","#b8501d","#f4a27c","#e0703f"],["#e6f4f5","#137783","#5cc2cc","#1f8f9c"]][i % 3];
+        return { ...m, g2: T3[3], hv1: T3[0], hv2: "rgba(255,255,255,.85)", hvb: T3[2], op: 1, anim: "none" }; }),
+      linkLabel: p.linkLabel || "", linkHref: p.linkHref || "#", hasLink: !!p.linkLabel };
+  }
+}
+</script>
+</body>
+</html>

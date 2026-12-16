@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc><helmet>
+<link rel="stylesheet" href="assets/fonts/material-symbols.css">
+<link rel="stylesheet" href="onehudl.css">
+</helmet>
+
+<section style="scroll-margin-top:80px;transform-origin:50% 0px;background-size:initial;position:relative;overflow:hidden;background-color:var(--c18);isolation:isolate;color:var(--c206);animation:spzBand auto linear both;padding:{{ tn.pad }};--ink:{{ tn.ink }};--sub:{{ tn.sub }};--spz-r:0px;animation-timeline:view();animation-range-start:entry;animation-range-end:cover 38%" id="{{ sid }}" data-sec="week" data-tone="{{ tn.mode }}" data-band="{{ tn.band }}">
+  <span style="inset:0;display:none;position:absolute;z-index:-1;background-blend-mode:normal, normal;background-position-x:0%, 0%;background-position-y:0%, 0%;-webkit-background-clip:border-box, border-box;pointer-events:none;animation:bandGlow auto linear both;background:{{ tn.glow }};animation-timeline:view();animation-range-start:entry;animation-range-end:exit" aria-hidden="true"></span>
+  <div style="width:min(1240px, 100% - 44px);margin:0 auto;transform:none;position:relative">
+    <div style="grid-template-columns:minmax(0px, 1fr) minmax(0px, 520px);display:grid;gap:0px 48px;flex-direction:column;align-items:center;text-align:left" data-seq="" data-delay="100" data-h="we3">
+      <span style="width:fit-content;gap:8px;padding:0px;font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;transform:none;border-radius:0px;display:flex;justify-self:start;align-items:center;align-self:start;grid-column-start:1;grid-row-start:1;color:var(--c7);font-weight:500;text-transform:uppercase;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c183);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:left;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;flex-shrink:0;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:left;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:left;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>{{ eyebrow }}</span>
+      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.6vw,64px);line-height:1.02;letter-spacing:-0.035em;transform:none;grid-column-start:1;grid-row-start:2;font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;color:var(--c207);transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))">{{ title }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c172)">{{ highlight }}</span></h2>
+      <sc-if value="{{ hasSub }}" hint-placeholder-val="{{ true }}"><p style="margin:0px;max-width:520px;font-size:18px;line-height:1.62;transform:none;margin:0px;align-self:end;grid-column-start:2;grid-row-start:1;grid-row-end:span 2;filter:blur(0px);color:var(--c8);text-wrap:balance;transition-property:opacity, transform, filter;transition-duration:1.1s, 1.3s, 1.1s;transition-timing-function:cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1), cubic-bezier(0.16, 1, 0.3, 1);transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))" data-h="we9">{{ sub }}</p></sc-if>
+    </div>
+    <div style="margin:64px auto 0;width:100%;left:auto;transform:none;margin-top:48px;position:relative;transition-delay:var(--d,0ms)" data-wk="" data-reveal="">
+      <div style="padding:1px;background-size:initial;position:relative;border-radius:32px;background-color:var(--c208);box-shadow:var(--oh-wk-outer)">
+        <div style="background-size:initial;position:relative;overflow:hidden;border-radius:32px;background-color:var(--c29);box-shadow:var(--oh-wk-inner);isolation:isolate">
+          <span style="inset:0;display:none;position:absolute;z-index:-1;opacity:var(--x44);pointer-events:none" aria-hidden="true">
+            <span style="left:-8%;top:-30%;width:55%;height:90%;display:none;position:absolute;border-radius:50%;background-image:radial-gradient(closest-side, rgba(155, 140, 255, 0), rgba(0, 0, 0, 0));filter:blur(80px);opacity:var(--x1)"></span>
+            <span style="right:-10%;bottom:-40%;width:55%;height:90%;display:block;position:absolute;border-radius:50%;background-image:radial-gradient(closest-side, rgba(244, 191, 160, 0), rgba(0, 0, 0, 0));filter:blur(80px);opacity:var(--x1)"></span>
+            <span style="inset:0;display:block;position:absolute;background-image:var(--b88)"></span>
+          </span>
+          <div style="display:grid;position:relative;grid-template-columns:repeat({{ cols }},minmax(0,1fr))" data-wk-grid="" data-h="we17">
+          <sc-for list="{{ items }}" as="it" hint-placeholder-count="4">
+          <div style="padding:28px 26px 26px;background-size:initial;display:flex;position:relative;flex-direction:column;overflow:hidden;isolation:isolate;transition:background-color 0.45s" data-wk-col="" style-before="content:&quot;&quot;;display:none;position:absolute;z-index:2;background-image:linear-gradient(115deg, rgba(0, 0, 0, 0) 35%, rgba(255, 255, 255, 0.22) 50%, rgba(0, 0, 0, 0) 65%);color:var(--c206);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;transition:transform 1s cubic-bezier(0.4, 0, 0.2, 1);top:0px;right:0px;bottom:0px;left:0px;border-radius:inherit;background-size:initial;transform:translateX(-120%)" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:0;background-color:rgb(10, 13, 19);background-image:radial-gradient(42% 40% at 30% 32%, rgb(63, 75, 94) 0%, rgba(0, 0, 0, 0) 72%), radial-gradient(36% 38% at 72% 64%, rgb(127, 141, 163) 0%, rgba(0, 0, 0, 0) 70%), radial-gradient(46% 40% at 38% 78%, rgb(22, 27, 36) 0%, rgba(0, 0, 0, 0) 72%), radial-gradient(38% 36% at 74% 26%, rgb(86, 101, 124) 0%, rgba(0, 0, 0, 0) 70%), radial-gradient(26% 26% at 58% 46%, rgb(163, 175, 194) 0%, rgba(0, 0, 0, 0) 72%), none;background-size:initial, initial, initial, initial, initial, initial;background-position:0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%, 0% 0%;background-repeat:repeat, repeat, repeat, repeat, repeat, repeat;background-clip:border-box, border-box, border-box, border-box, border-box, border-box;background-origin:padding-box, padding-box, padding-box, padding-box, padding-box, padding-box;background-attachment:scroll, scroll, scroll, scroll, scroll, scroll;background-blend-mode:normal, normal, normal, normal, normal, normal;opacity:0;filter:blur(34px);background-position-x:0%, 0%, 0%, 0%, 0%, 0%;background-position-y:0%, 0%, 0%, 0%, 0%, 0%;color:var(--c206);-webkit-background-clip:border-box, border-box, border-box, border-box, border-box, border-box;font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;transition:opacity 0.6s;animation:spPmSpin 9s linear infinite paused;left:-60%;top:-60%;width:220%;height:220%" style-hover="background-color:var(--c205)">
+            <span style="gap:12px;display:flex;position:relative;z-index:2;justify-content:space-between;align-items:center">
+              <span data-wk-tile="" style="width:44px;height:44px;border-radius:14px;display:flex;position:relative;z-index:1;justify-content:center;align-items:center;overflow:hidden;background-color:var(--c189);box-shadow:var(--s51);transition:transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.45s, background-color 0.3s"><span style="font-size:24px;transition:color 0.3s;line-height:1;letter-spacing:normal;display:block;position:relative;z-index:1;flex-shrink:0;color:var(--c6);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;wght&quot; 400;user-select:none" class="ms" data-wk-ico="">{{ it.icon }}</span></span>
+              <sc-if value="{{ it.hasChip }}" hint-placeholder-val="{{ true }}"><span style="height:26px;padding:0 10px;font-size:12px;background-size:initial;display:flex;align-items:center;border-radius:1000px;background-color:var(--c210);box-shadow:var(--s63);color:var(--c211);font-weight:500">{{ it.chip }}</span></sc-if>
+            </span>
+            <strong style="margin-top:32px;font-size:22px;line-height:1.2;letter-spacing:-.02em;display:block;position:relative;z-index:2;font-family:Sora, sans-serif;font-weight:500;color:var(--c41)">{{ it.title }}</strong>
+            <span style="margin-top:10px;font-size:14px;line-height:1.6;display:block;position:relative;z-index:2;color:var(--c212);text-wrap:pretty">{{ it.body }}</span>
+            <sc-if value="{{ it.hasFoot }}" hint-placeholder-val="{{ true }}"><span style="margin-top:auto;padding-top:28px;display:flex;position:relative;z-index:2">
+              <span style="gap:8px;height:32px;padding:0 12px 0 6px;font-size:12px;background-size:initial;display:flex;align-items:center;border-radius:1000px;background-color:var(--c210);box-shadow:var(--s63);color:var(--c211);font-weight:500"><span style="width:22px;height:22px;background-size:initial;display:flex;justify-content:center;align-items:center;border-radius:50%;background-color:rgb(43, 79, 216)"><span style="font-size:14px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms" data-wk-ico="" data-h="we32" data-v-color="{{ it.footInk }}">{{ it.footIcon }}</span></span><b style="display:block;font-weight:{{ footW }}" data-t="">{{ it.foot }}</b></span>
+            </span></sc-if><sc-if value="{{ it.noFoot }}" hint-placeholder-val="{{ false }}"><i style="display:none" aria-hidden="true"></i></sc-if>
+          </div>
+          </sc-for>
+          
+          </div>
+        </div>
+      </div>
+    </div>
+    <sc-if value="{{ hasLink }}" hint-placeholder-val="{{ false }}"><div style="margin-top:40px;display:flex;justify-content:center"><a style="display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:initial" data-wk-link="" href="{{ linkHref }}">{{ linkLabel }}<span style="font-size:18px" class="ms">arrow_forward</span></a></div></sc-if>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":860}}'>
+/* Shared section from Onboarding, "Seven days, start to report.". Onboarding imports it with no copy props (these defaults);
+   the funnel passes its own copy and items. Styling comes from onehudl.css.
+   items: [{icon, chip, title, body, foot, footIcon, footInk}]. tone: plain | pearl | graphite | mist, or a tone object. */
+class Component extends DCLogic {
+  TONES() {
+    const P = "120px 0", L = { bg: "transparent", ink: "#101628", sub: "#555c6a", glow: "none", pad: "24px 0 120px", mode: "light", band: "off" };
+    return {
+      plain: L,
+      pearl: { ...L, bg: "#f5f5f7", pad: P, band: "on" },
+      graphite: { mode: "dark", band: "on", bg: "linear-gradient(160deg,#3a2d7a 0%,#2e2563 50%,#231c4d 100%)", ink: "#ffffff", sub: "rgba(255,255,255,.66)", pad: P,
+        glow: "radial-gradient(60% 55% at 100% 0%, rgba(150,172,255,.26), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(117,86,236,.24), transparent 70%)" },
+      mist: { ...L, band: "on", bg: "linear-gradient(180deg,#f4f1fb 0%,#efeaf9 100%)", pad: P, glow: "radial-gradient(50% 60% at 50% 0%, rgba(255,255,255,.9), transparent 70%)" }
+    };
+  }
+  tone(fallback) {
+    const t = this.props.tone, T = this.TONES();
+    const base = (t && typeof t === "object") ? t : (T[t] || T[fallback]);
+    return this.props.pad ? { ...base, pad: this.props.pad } : base;
+  }
+  DEF() { return [{"icon": "call", "chip": "Day 1", "title": "Kickoff call", "body": "We map your software, locations and who owns what.", "foot": "You, 45 min", "footIcon": "person"}, {"icon": "cloud_sync", "chip": "Day 2–3", "title": "Connect & import", "body": "Smart Import brings in your schedule, vendors and team.", "foot": "We handle it", "footIcon": "bolt"}, {"icon": "groups", "chip": "Day 4–5", "title": "Team on board", "body": "Every role gets its own My Day, Huddle and End of Day.", "foot": "20 min per role", "footIcon": "schedule"}, {"icon": "monitoring", "chip": "Day 7", "title": "First owner report", "body": "Delivered at close. From then on, every day.", "foot": "Delivered", "footIcon": "check", "footInk": "#2a1d2e"}]; }
+  renderVals() {
+    const p = this.props, items = p.items || this.DEF();
+    const cols = p.cols || Math.min(4, items.length === 6 ? 3 : items.length) || 1;
+    const hair = "1px solid var(--oh-hair)";
+    return {
+      sid: p.sid ?? "week", tn: this.tone("graphite"),
+      eyebrow: p.eyebrow ?? "Your first week", title: p.title ?? "Seven days,", highlight: p.highlight ?? "start to report.",
+      sub: p.sub ?? "An add-on to the software you already run. Here is exactly what happens, and who does it.",
+      hasSub: (p.sub ?? "x") !== "", cols, footW: p.footWeight ?? "bold", linkLabel: p.linkLabel || "", linkHref: p.linkHref || "#", hasLink: !!p.linkLabel,
+      items: items.map((it, i) => ({ ...it, hasChip: !!it.chip, hasFoot: !!it.foot, noFoot: !it.foot, footIcon: it.footIcon || "check",
+        footInk: it.footInk || "var(--oh-ink)",
+        edge: (i % cols ? "border-left:" + hair + "" : "") + (i >= cols ? "border-top:" + hair + "" : "") }))
+    };
+  }
+}
+</script>
+</body>
+</html>

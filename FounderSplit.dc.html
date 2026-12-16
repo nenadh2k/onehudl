@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc><helmet>
+<link rel="stylesheet" href="assets/fonts/material-symbols.css">
+<link rel="stylesheet" href="onehudl.css">
+</helmet>
+
+<section style="scroll-margin-top:80px;transform-origin:50% 0px;background-size:initial;position:relative;overflow:hidden;border-radius:56px;isolation:isolate;animation:spzBand auto linear both;padding:{{ tn.pad }};--ink:{{ tn.ink }};--sub:{{ tn.sub }};--spz-r:0px;animation-timeline:view();animation-range-start:entry;animation-range-end:cover 38%" id="{{ sid }}" data-sec="founder" data-tone="{{ tn.mode }}" data-band="{{ tn.band }}" style-before="content:&quot;&quot;;display:block;position:absolute;z-index:-1;mask-image:linear-gradient(rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 25%, rgb(0, 0, 0) 75%, rgba(0, 0, 0, 0) 100%);-webkit-mask-image:linear-gradient(rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 25%, rgb(0, 0, 0) 75%, rgba(0, 0, 0, 0) 100%);color:var(--c12);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;animation:bandFade auto linear both;opacity:var(--x5);left:0px;right:0px;top:-160px;bottom:-160px;animation-timeline:view();animation-range-start:cover;animation-range-end:cover">
+  <span style="inset:0;display:none;position:absolute;z-index:-1;pointer-events:none;animation:bandGlow auto linear both;background:{{ tn.glow }};animation-timeline:view();animation-range-start:entry;animation-range-end:exit" aria-hidden="true"></span>
+  <div style="width:min(1040px,calc(100% - 44px));margin:0 auto;transform:none;position:relative">
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center" data-seq="" data-delay="100">
+      <span style="width:fit-content;gap:8px;padding:0px;font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;transform:none;border-radius:0px;display:flex;align-items:center;color:var(--c7);font-weight:500;text-transform:uppercase;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c183);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:center;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;flex-shrink:0;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>{{ eyebrow }}</span>
+      <h2 style="margin:16px 0 0;font-size:clamp(34px,4.2vw,56px);line-height:1.02;letter-spacing:-0.035em;transform:none;color:var(--c207);font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))">{{ title }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c10)">{{ highlight }}</span></h2>
+    </div>
+    <div style="margin-top:72px;transform:none;position:relative;overflow:hidden;border-radius:32px;background-color:var(--c35);box-shadow:var(--s64);isolation:isolate;background-image:var(--b24);transition-delay:var(--d,0ms)" class="rv-scale" data-reveal="" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:5;border-radius:inherit;box-shadow:var(--s63);color:var(--c12);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:initial" data-h="fo8">
+      <div style="grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));display:grid">
+        <div style="padding:clamp(32px,4.4vw,56px);gap:40px;display:flex;flex-direction:column;justify-content:space-between;text-align:left">
+          <div style="gap:20px;display:flex;flex-direction:column">
+            <span style="font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;border-radius:0px;display:flex;align-items:center;color:var(--c7);font-weight:500;text-transform:uppercase" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c183);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:left;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)">{{ label }}</span>
+            <sc-if value="{{ hasQuote }}" hint-placeholder-val="{{ true }}"><p style="margin:0;font-size:clamp(24px,2.3vw,32px);line-height:1.22;letter-spacing:-.025em;color:var(--c206);font-family:Sora, sans-serif;font-weight:500;text-wrap:balance">{{ qOpen }}{{ quote }} <span style="letter-spacing:-0.025em;background-size:initial;color:var(--c172)">{{ quoteHl }}</span>{{ qClose }}</p></sc-if>
+            <sc-for list="{{ paras }}" as="pr" hint-placeholder-count="1"><p style="margin:0;max-width:44ch;font-size:16px;line-height:1.65;color:var(--c8);text-wrap:pretty">{{ pr.t }}</p></sc-for>
+          </div>
+          <div style="gap:14px;padding-top:24px;display:flex;align-items:center;border-top-width:1px;border-top-style:solid;border-top-color:var(--c150)"><span style="flex:none;width:48px;height:48px;display:block;position:relative;overflow:hidden;border-radius:50%;background-color:var(--c123);box-shadow:var(--s21);color:var(--c6)"><sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ true }}"><span style="inset:0;display:block;position:absolute;color:var(--c6)"><image-slot style="width:100%;height:100%;display:block;position:relative;font-family:system-ui, -apple-system, sans-serif;color:var(--c6)" id="{{ photoId }}" shape="rect" placeholder="Photo of {{ person }}" src="{{ photo }}"></image-slot></span></sc-if><sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Sora',sans-serif;font-size:16px;font-weight:600;color:var(--c206)">{{ initials }}</span></sc-if></span><span style="gap:2px;display:flex;flex-direction:column"><strong style="font-size:16px;letter-spacing:-.01em;display:block;color:var(--c206);font-family:Sora, sans-serif;font-weight:500">{{ person }}</strong><span style="font-size:14px;display:block;color:var(--c8)">{{ role }}</span></span></div>
+        </div>
+        <div style="scroll-margin-top:96px;padding:clamp(32px,4.4vw,56px);gap:24px;background-size:initial;border-radius:0px;display:flex;position:relative;flex-direction:column;align-items:flex-start;overflow:hidden;background-color:var(--c214);isolation:isolate;text-align:left" id="{{ offerId }}" data-part="founding-offer">
+          <span style="inset:0;display:block;position:absolute;z-index:-1;background-image:var(--b89);background-size:var(--b90);background-position:var(--b91);background-repeat:var(--b92);background-clip:var(--b93);background-origin:var(--b94);background-attachment:var(--b95);background-blend-mode:var(--b96);opacity:0.5;background-position-x:var(--b97);background-position-y:var(--b97);-webkit-background-clip:var(--b93);pointer-events:none;box-shadow:var(--s65)" aria-hidden="true"></span>
+          <span style="gap:8px;padding:0px;font-size:12px;background-size:initial;padding:0px;letter-spacing:0.14em;gap:8px;border-radius:0px;height:auto;display:flex;align-items:center;color:rgb(157, 174, 230);font-weight:500;text-transform:uppercase" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c183);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:left;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:left;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:left;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>{{ pill }}</span>
+          <h3 style="margin:0;font-size:clamp(26px,2.9vw,38px);line-height:1.06;letter-spacing:-.035em;color:rgb(242, 244, 247);font-family:Sora, sans-serif;font-weight:500;text-wrap:balance">{{ offerTitle }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:rgb(170, 181, 198)">{{ offerHl }}</span></h3>
+          <ul style="margin:0;padding:0;width:100%;border-bottom-width:1px;border-bottom-style:solid;border-bottom-color:rgba(255, 255, 255, 0.1);list-style-type:none"><sc-for list="{{ rows }}" as="r" hint-placeholder-count="4"><li style="gap:14px;padding:14px 0;display:flex;align-items:flex-start;border-top-width:1px;border-top-style:solid;border-top-color:rgba(255, 255, 255, 0.1)"><span style="flex:none;font-size:20px;line-height:1.3;letter-spacing:normal;display:block;color:rgb(247, 198, 214);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 1;user-select:none" class="ms" aria-hidden="true">{{ r.icon }}</span><span style="font-size:16px;line-height:1.5;display:block;color:rgba(255, 255, 255, 0.66)"><sc-if value="{{ r.hasT }}" hint-placeholder-val="{{ true }}"><strong style="color:rgb(255, 255, 255);font-weight:600">{{ r.t }}</strong></sc-if>{{ r.d }}</span></li></sc-for></ul>
+          <div style="gap:12px 18px;margin-top:4px;display:flex;flex-wrap:wrap;align-items:center"><span style="display:flex"><a style="gap:8px;height:50px;padding:0 24px;font-size:14px;background-size:initial;transform:none;letter-spacing:-0.005em;display:flex;position:relative;align-items:center;overflow:hidden;border-radius:1000px;background-color:rgb(43, 79, 216);isolation:isolate;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;cursor:pointer;transition:background 0.3s, box-shadow 0.4s" href="{{ ctaHref }}" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:1;border-radius:inherit;opacity:0;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;text-align:left;cursor:pointer;pointer-events:none;transition:opacity 0.35s;background-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%);top:-20%;right:0px;bottom:-20%;left:0px;transform:translateX(-110%) skewX(-20deg);width:70%" style-hover="border-color:rgb(36, 67, 191);background-color:rgb(36, 67, 191)" data-h="fo43" data-fx="glow">{{ ctaLabel }}<span style="font-size:18px;transform:translate(0px, 0px) scale(1, 1);line-height:1;letter-spacing:normal;display:block;position:relative;z-index:2;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;will-change:transform;transition:transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)" class="ms" data-h="fo44">arrow_outward</span></a></span><sc-if value="{{ hasNote }}" hint-placeholder-val="{{ true }}"><span style="font-size:14px;display:block;color:rgba(255, 255, 255, 0.55)">{{ note }}</span></sc-if></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+/* Shared section from Onboarding, "We do the heavy lifting.": a white story side and a dark offer side.
+   Onboarding imports it with no copy props (these defaults); the funnel passes its own. Styling keys on data-sec="founder".
+   paras: [string]. rows: [{icon, t, d}]. photo: an image path, or leave it out for initials. */
+class Component extends DCLogic {
+  TONES() {
+    const P = "120px 0", L = { bg: "transparent", ink: "#101628", sub: "#555c6a", glow: "none", pad: "24px 0 120px", mode: "light", band: "off" };
+    return {
+      plain: L,
+      pearl: { ...L, bg: "#f5f5f7", pad: P, band: "on" },
+      graphite: { mode: "dark", band: "on", bg: "linear-gradient(160deg,#3a2d7a 0%,#2e2563 50%,#231c4d 100%)", ink: "#ffffff", sub: "rgba(255,255,255,.66)", pad: P,
+        glow: "radial-gradient(60% 55% at 100% 0%, rgba(150,172,255,.26), transparent 65%), radial-gradient(50% 60% at 0% 100%, rgba(117,86,236,.24), transparent 70%)" },
+      mist: { ...L, band: "on", bg: "linear-gradient(180deg,#f4f1fb 0%,#efeaf9 100%)", pad: P, glow: "radial-gradient(50% 60% at 50% 0%, rgba(255,255,255,.9), transparent 70%)" }
+    };
+  }
+  tone(fallback) {
+    const t = this.props.tone, T = this.TONES();
+    const base = (t && typeof t === "object") ? t : (T[t] || T[fallback]);
+    return this.props.pad ? { ...base, pad: this.props.pad } : base;
+  }
+  ROWS() { return [{"t": "Live in a week.", "d": "Setup and onboarding, done with you."}, {"t": "Pricing that stays.", "d": "The rate you start with is the rate you keep."}, {"t": "Direct line to the founders.", "d": "No ticket queue. Straight into Messages."}, {"t": "Shape the roadmap.", "d": "You decide what we build next."}]; }
+  renderVals() {
+    const p = this.props, onb = p.quote == null && p.paras == null;
+    const photo = p.photo ?? (onb ? "assets/img/1187db49fc5cd8324e44cbf787690aa1.jpg" : ""), person = p.person ?? "Sylvia Estrada";
+    const paras = p.paras || ["So we built one proactive management layer. Owners, managers and team leads see the same picture, and know what needs attention today."];
+    const note = p.note ?? "30-minute call · no commitment";
+    return {
+      sid: p.sid ?? "founder", offerId: p.offerId ?? "founding-offer", tn: this.tone("pearl"),
+      eyebrow: p.eyebrow ?? "Who does what", title: p.title ?? "We do the heavy lifting.", highlight: p.highlight ?? "You run your practice.",
+      label: p.label ?? "Why we built it",
+      qOpen: onb ? "“" : (p.qOpen ?? ""), qClose: onb ? "”" : (p.qClose ?? ""),
+      quote: p.quote ?? "Dentists are trained to treat patients, not to read a business from", quoteHl: p.quoteHl ?? "five different screens.",
+      hasQuote: (p.quote ?? "x") !== "",
+      paras: paras.map(t => ({ t })), person, role: p.role ?? "Co-founder, OneHudl · runs two practices",
+      photo, photoId: p.photoId ?? "founder-photo", hasPhoto: !!photo, noPhoto: !photo,
+      initials: p.initials ?? person.split(" ").map(w => w[0]).join("").slice(0, 2),
+      pill: p.pill ?? "Now onboarding founding practices", offerTitle: p.offerTitle ?? "Be one of the first.", offerHl: p.offerHl ?? "Get treated like it.",
+      rows: (p.rows || this.ROWS()).map(r => ({ icon: "check_circle", ...r, hasT: !!r.t, d: (r.t && r.d ? " " : "") + (r.d || "") })),
+      ctaLabel: p.ctaLabel ?? "Apply as a founding practice", ctaHref: p.ctaHref ?? "Contact.dc.html#contact", note, hasNote: note !== ""
+    };
+  }
+}
+</script>
+</body>
+</html>

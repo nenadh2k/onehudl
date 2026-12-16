@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Next page banner</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc><helmet>
+<link rel="stylesheet" href="assets/fonts/material-symbols.css">
+<link rel="stylesheet" href="onehudl.css">
+</helmet>
+
+<section style="padding-bottom:clamp(88px, 10vw, 128px);padding:{{ pad }}">
+  <div style="width:min(1240px,calc(100% - 44px));margin:0 auto;transform:none;transition-delay:var(--d,0ms)" data-reveal="">
+    <div style="background-size:var(--b59);transform-origin:50% 0px;border-radius:28px;position:relative;overflow:hidden;background-image:var(--b58);background-position:var(--b60);background-repeat:var(--b61);background-clip:var(--b62);background-origin:var(--b63);background-attachment:var(--b64);background-blend-mode:var(--b65);box-shadow:var(--s36);opacity:0.35;isolation:isolate;background-position-x:var(--b66);background-position-y:var(--b66);-webkit-background-clip:var(--b62);will-change:transform;animation:spzZoom auto linear both;animation-timeline:view();animation-range-start:entry;animation-range-end:cover 38%" data-fx="magma">
+    <a style="gap:24px;padding:clamp(28px,4vw,44px) clamp(24px,4vw,48px);background-size:initial;border-radius:0px;transform:none;display:flex;position:relative;align-items:center;overflow:hidden;color:rgb(255, 255, 255);cursor:pointer;transition:transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s" href="{{ href }}" data-h="np3">
+      <span style="gap:10px;min-width:0;flex:1;display:flex;position:relative;z-index:1;flex-direction:column">
+        <span style="gap:12px;height:36px;padding:0 16px;font-size:14px;display:flex;align-items:center;align-self:flex-start;border-radius:1000px;background-image:linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));box-shadow:rgba(255, 255, 255, 0.18) 0px 0px 0px 1px inset, rgba(255, 255, 255, 0.2) 0px 1px 0px 0px inset;backdrop-filter:blur(14px) saturate(1.3);white-space:nowrap;text-wrap:nowrap"><span style="font-size:14px;letter-spacing:.01em;display:block;font-weight:600;color:var(--oh-pink);-webkit-text-fill-color:var(--oh-pink)">{{ day }}</span><span style="display:block;font-weight:500">{{ time }}</span></span>
+        <span style="font-size:clamp(30px,3.6vw,52px);line-height:1.02;letter-spacing:-.035em;margin-top:8px;display:block;font-family:Sora, sans-serif;font-weight:500;text-wrap:balance">{{ title }} <span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:rgb(247, 198, 214)">{{ highlight }}</span></span>
+        <span style="font-size:16px;line-height:1.55;max-width:460px;display:block;color:rgba(255, 255, 255, 0.7);text-wrap:balance">{{ sub }}</span>
+      </span>
+      <span style="width:64px;height:64px;flex:0 0 auto;background-size:initial;border-radius:50%;top:6px;display:flex;position:relative;z-index:1;justify-content:center;align-items:center;overflow:hidden;background-image:var(--b67);box-shadow:var(--s37);isolation:isolate;color:rgb(13, 16, 22);transition-property:var(--x30);transition-duration:var(--x31);transition-timing-function:var(--x32);transition-delay:var(--x20);background-color:var(--c144)" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:0;background-image:linear-gradient(115deg, rgba(0, 0, 0, 0) 35%, rgba(255, 255, 255, 0.95) 50%, rgba(0, 0, 0, 0) 65%);color:rgb(13, 16, 22);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;cursor:pointer;pointer-events:none;top:-20%;right:-20%;bottom:-20%;left:-20%;background-size:initial;transform:translateX(-130%)" data-h="np11"><span style="font-size:28px;line-height:1;letter-spacing:normal;display:block;position:relative;z-index:1;flex-shrink:0;color:var(--c145);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none" class="ms">arrow_forward</span></span>
+    </a>
+    <sc-if value="{{ showWebinar }}" hint-placeholder-val="{{ true }}"><a style="gap:12px 20px;padding:18px clamp(24px, 4vw, 48px);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;border-top-width:1px;border-top-style:solid;border-top-color:rgba(255, 255, 255, 0.1);color:rgba(255, 255, 255, 0.82);cursor:pointer;transition:background 0.3s" href="{{ webinarHref }}" style-hover="background-color:rgba(255, 255, 255, 0.06)" data-h="np14"><span style="flex-basis:280px;min-width:0px;display:block;flex-grow:1">Join the <strong style="color:rgb(255, 255, 255);font-weight:600">live demo webinar</strong> and see the platform run a real practice day, online.</span><span style="background-size:initial;gap:4px;display:flex;align-items:center;color:var(--c146);font-weight:600;white-space:nowrap;text-wrap:nowrap" data-h="np17"><span style="background-size:100% 1px;padding-bottom:2px;display:block;background-image:var(--b68);background-position:0px 100%;background-repeat:no-repeat;opacity:0.95;background-position-x:0px;background-position-y:100%" data-h="np18">Save my seat</span><span style="background-size:initial;font-size:16px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)" class="ms" data-h="np19">arrow_forward</span></span></a></sc-if><sc-if value="{{ showCal }}" hint-placeholder-val="{{ false }}"><a style="gap:12px 20px;padding:18px clamp(24px, 4vw, 48px);font-size:14px;display:flex;flex-wrap:wrap;align-items:center;border-top-width:1px;border-top-style:solid;border-top-color:rgba(255, 255, 255, 0.1);color:rgba(255, 255, 255, 0.82);cursor:pointer;transition:background 0.3s" href="{{ calHref }}" download="onehudl-masterclass.ics" style-hover="background-color:rgba(255, 255, 255, 0.06)" data-h="np14"><span style="flex-basis:280px;min-width:0px;display:block;flex-grow:1"><strong style="color:rgb(255, 255, 255);font-weight:600">{{ calTitle }}</strong> {{ calSub }}</span><span style="background-size:initial;gap:4px;display:flex;align-items:center;color:var(--c146);font-weight:600;white-space:nowrap;text-wrap:nowrap" data-h="np17"><span style="background-size:100% 1px;padding-bottom:2px;display:block;background-image:var(--b68);background-position:0px 100%;background-repeat:no-repeat;opacity:0.95;background-position-x:0px;background-position-y:100%" data-h="np18">{{ calCta }}</span><span style="background-size:initial;font-size:16px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;transition:transform 0.4s cubic-bezier(0.16, 1, 0.3, 1)" class="ms" data-h="np19">event_available</span></span></a></sc-if>
+    </div>
+  </div>
+</section>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"href":{"editor":"text","default":"Platform.dc.html","tsType":"string"},"title":{"editor":"text","default":"22 modules,","tsType":"string"},"highlight":{"editor":"text","default":"one login.","tsType":"string"},"sub":{"editor":"text","default":"See every module, how each role uses it, and how it fits around the software you already run.","tsType":"string"},"pad":{"editor":"text","default":"96px 0 0","tsType":"string"},"showWebinar":{"editor":"boolean","default":true,"tsType":"boolean"},"$preview":{"width":1440,"height":360}}'>
+/* The "next page" banner at the bottom of a page: date pill, two-tone title, one line, round arrow,
+   and the live-webinar row under it. Every page passes its own destination and copy. */
+class Component extends DCLogic {
+  renderVals() {
+    const p = this.props;
+    return {
+      href: p.href ?? "Platform.dc.html",
+      title: p.title ?? "22 modules,",
+      highlight: p.highlight ?? "one login.",
+      sub: p.sub ?? "See every module, how each role uses it, and how it fits around the software you already run.",
+      pad: p.pad ?? "96px 0 0",
+      day: p.day ?? "Sat, Dec 19",
+      time: p.time ?? "8:00 PM ET",
+      showWebinar: p.showWebinar ?? true,
+      showCal: !!p.calTitle,
+      calTitle: p.calTitle ?? "",
+      calSub: p.calSub ?? "",
+      calCta: p.calCta ?? "Add to calendar",
+      calHref: p.calHref ?? "#",
+      webinarHref: p.webinarHref ?? "OneHudl-Webinar-Hybrid.dc.html"
+    };
+  }
+}
+</script>
+</body>
+</html>

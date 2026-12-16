@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//ONEHUDL Dental//Masterclass//EN
+BEGIN:VEVENT
+UID:onehudl-masterclass@onehudl.com
+DTSTART:20261218T010000Z
+DTEND:20261218T020000Z
+SUMMARY:ONEHUDL Masterclass · live session
+DESCRIPTION:Your seat is saved. We will email the join link before the session.
+LOCATION:Online
+END:VEVENT
+END:VCALENDAR
