@@ -4,12 +4,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <style>html{background:#fff}@media (prefers-color-scheme: dark){html{background:#111116;color-scheme:dark}}</style>
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/74def7b01367e44ccfbaa47c8bbc8581.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="mask-icon" href="favicon-mask.svg" color="#2b4fd8">
+<meta name="theme-color" content="#2b4fd8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#7b97ff" media="(prefers-color-scheme: dark)">
+<link rel="apple-touch-icon" href="assets/img/5de2e3a3a4cff0fde4bf480260eb10f7.png">
 </head>
 <body>
 <x-dc>
 <helmet>
 <link rel="stylesheet" href="onehudl.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>OneHudl Live Demo Webinar | Saturday, December 19 at 8:00 PM Eastern</title>
@@ -18,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <script src="site-page.js"></script>
 <script src="./image-slot.js"></script>
-<script src="onehudl-fx.js" defer></script></helmet></helmet>
+<script src="onehudl-fx.js" defer=""></script></helmet>
 
 
 <div style="min-height:100%;background-size:100% 152px;position:relative;background-color:var(--c4);background-image:var(--b3);background-position:0px 0px;background-repeat:no-repeat;background-position-x:0px;background-position-y:0px" data-palette="{{ palette }}" data-font="{{ fontKeyVal }}" data-theme="{{ theme }}">
@@ -96,7 +102,7 @@
       <sc-if value="{{ notDone }}" hint-placeholder-val="{{ true }}"><div style="display:{{ wFormD }};animation:ohSoftIn 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.49s both" data-wform="">
       <form ref="{{ formRef }}" noValidate="{{ true }}" onSubmit="{{ onSubmit }}" onChange="{{ onFormChange }}">
         <input style="font-size:inherit;line-height:inherit;display:none;border-width:0px;border-style:none;background-color:rgba(0, 0, 0, 0);color:rgb(255, 255, 255);cursor:default;appearance:none;-webkit-appearance:none" type="hidden" name="event" value="OneHudl Live Demo Webinar, Sat Dec 19 2026, 8:00 PM ET">
-        <div style="width:1px;height:1px;position:absolute;overflow:hidden;white-space:nowrap;text-wrap:nowrap" aria-hidden="true"><label style="cursor:default">Leave blank <input style="font-size:inherit;line-height:inherit;border-color:rgb(133, 133, 133);background-color:rgb(59, 59, 59);color:rgb(255, 255, 255);cursor:text" type="text" name="_gotcha" tabIndex="-1" autoComplete="off"/></label></div>
+        <div style="width:1px;height:1px;position:absolute;overflow:hidden;white-space:nowrap;text-wrap:nowrap" aria-hidden="true"><label style="cursor:default">Leave blank <input style="font-size:inherit;line-height:inherit;border-color:rgb(133, 133, 133);background-color:rgb(59, 59, 59);color:rgb(255, 255, 255);cursor:text" type="text" name="_gotcha" tabIndex="-1" autoComplete="off"></label></div>
         
         <div style="margin:0 0 28px;gap:16px;display:flex;flex-direction:column">
           <span style="grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;display:grid">
@@ -115,7 +121,7 @@
           </div><div style="gap:6px;display:flex;flex-direction:column;grid-column-start:1;grid-column-end:-1">
             <label style="font-size:12px;letter-spacing:.03em;display:block;color:var(--c48);font-weight:600;cursor:default" for="w-role">Position / Role <span style="color:var(--c222)">*</span></label>
             <span style="padding:12px 14px;display:flex;align-items:center;border:1px solid var(--c223);border-radius:10px;background-color:var(--c224);transition:border-color 0.2s, box-shadow 0.28s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s" data-bad="{{ bad.role }}">
-              <sc-raw-select style="width:100%;font-size:14px;line-height:inherit;display:block;border-width:0px;border-style:none;background-color:rgba(0, 0, 0, 0);color:var(--c12);white-space:pre;text-wrap:nowrap;cursor:pointer;appearance:none;-webkit-appearance:none" id="w-role" name="role" defaultValue="" onBlur="{{ onBlur }}">
+              <select style="width:100%;font-size:14px;line-height:inherit;display:block;border-width:0px;border-style:none;background-color:rgba(0, 0, 0, 0);color:var(--c12);white-space:pre;text-wrap:nowrap;cursor:pointer;appearance:none;-webkit-appearance:none" id="w-role" name="role" defaultValue="" onBlur="{{ onBlur }}">
                 <option style="align-items:center;white-space:nowrap;color:var(--c225)" value="">Select a position / role</option>
                 <option style="align-items:center;white-space:nowrap;color:var(--c225)">Dental Assistant</option>
                 <option style="align-items:center;white-space:nowrap;color:var(--c225)">Hygienist</option>
@@ -129,7 +135,7 @@
                 <option style="align-items:center;white-space:nowrap;color:var(--c225)">Reporting</option>
                 <option style="align-items:center;white-space:nowrap;color:var(--c225)">Hybrid</option>
                 <option style="align-items:center;white-space:nowrap;color:var(--c225)">Other</option>
-              </sc-raw-select>
+              </select>
               <span style="font-size:18px;line-height:1;letter-spacing:normal;display:block;flex-shrink:0;color:var(--c226);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;pointer-events:none;user-select:none" class="ms">expand_more</span>
             </span>
             <sc-if value="{{ err.role }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px">Choose your position or role.</span></sc-if>
@@ -374,8 +380,8 @@
       <span style="display:flex"><a style="gap:8px;height:52px;padding:0 26px;font-size:14px;transform:none;background-size:initial;letter-spacing:-0.005em;display:flex;position:relative;align-items:center;overflow:hidden;border-radius:1000px;background-color:rgb(43, 79, 216);isolation:isolate;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;cursor:pointer;transition:background 0.3s, box-shadow 0.4s" href="#register" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:1;border-radius:inherit;opacity:0;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;text-align:center;cursor:pointer;pointer-events:none;transition:opacity 0.35s;background-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%);top:-20%;right:0px;bottom:-20%;left:0px;transform:translateX(-110%) skewX(-20deg);width:70%" style-hover="border-color:rgb(36, 67, 191);background-color:rgb(36, 67, 191)" data-h="on494" data-fx="glow">Save my seat<span style="font-size:18px;transform:translate(0px, 0px) scale(1, 1);line-height:1;letter-spacing:normal;display:block;position:relative;z-index:2;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;will-change:transform;transition:transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)" class="ms" data-h="on495">arrow_outward</span></a></span>
       <span style="font-size:14px;display:block;color:var(--c8)">Saturday, Dec 19 · 8:00 PM ET · Online</span>
     </div>
-  </div>
-</section>
+  </section></main></div>
+
 
 
 
@@ -500,7 +506,7 @@
   <div style="width:min(1240px,calc(100% - 44px));margin:0 auto">
     <div style="display:flex;flex-direction:column;align-items:center;text-align:center" data-seq="" data-delay="120">
       <span style="width:fit-content;gap:8px;padding:0px;font-size:12px;letter-spacing:0.14em;background-size:initial;padding:0px;gap:8px;transform:none;border-radius:0px;display:flex;align-items:center;color:var(--c7);font-weight:500;text-transform:uppercase;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))" style-before="content:&quot;+&quot;;display:block;align-self:center;color:var(--c2);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;text-transform:uppercase;text-align:center;font-size:18px;line-height:1;margin-right:2px;background-size:initial;width:auto;height:auto;transform:translate(0px, -1.5px) scale(1, 1)"><span style="width:28px;height:1px;background-size:initial;border-radius:0px;display:none;position:relative;flex-shrink:0;background-color:var(--c8);color:var(--c8)" style-before="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit" style-after="content:&quot;&quot;;display:none;position:absolute;border-radius:50%;background-color:var(--c8);color:var(--c8);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;font-weight:500;text-transform:uppercase;text-align:center;pointer-events:none;top:0px;right:0px;bottom:0px;left:0px;background-size:inherit"></span>In their words</span>
-      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;transform:none;color:var(--c9);font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))">Trusted by the people<br/><span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c10)">who run the day.</span></h2>
+      <h2 style="margin:16px 0 0;font-size:clamp(36px,4.6vw,64px);line-height:1;letter-spacing:-0.035em;transform:none;color:var(--c9);font-family:Sora, sans-serif;font-weight:500;text-wrap:balance;transition-delay:calc(var(--i,0) * 110ms + var(--d,0ms))">Trusted by the people<br><span style="letter-spacing:-0.025em;padding-right:0px;margin-right:0px;padding-bottom:0.06em;background-size:initial;color:var(--c10)">who run the day.</span></h2>
     </div>
     <!-- PLACEHOLDER testimonials and results: replace with real, approved quotes before publishing -->
     <div style="margin-top:72px;position:relative">
@@ -560,11 +566,11 @@
 
 
 <dc-import name="NextPage" href="Contact.dc.html" title="Bring it" highlight="to your practice." sub="A 30-minute walkthrough on your software, with your numbers. A person replies within one business day." pad="96px 0 112px" show-webinar="{{ false }}" hint-size="100%,360px"></dc-import>
-</main>
+
 
 <dc-import name="SiteEnd" cta-label="{{ ctaLabel }}" webinar-href="#top" hint-size="100%,1100px"></dc-import>
 
-</div>
+
 
 
 </x-dc>
