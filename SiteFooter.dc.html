@@ -8,6 +8,7 @@
 <body>
 <x-dc><helmet>
 <link rel="stylesheet" href="onehudl.css">
+<style>@media (max-width:760px){html body div[data-fcol="Legal"][data-fcol]{display:none !important}}</style>
 </helmet>
 
 <div style="background-size:initial;border-radius:0px;position:relative;overflow:hidden;background-color:rgb(11, 11, 16);color:rgb(255, 255, 255)">
@@ -42,7 +43,7 @@
 </div>
 <div style="flex:0 1 760px;margin-left:auto;min-width:0;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(28px,3.5vw,56px);display:grid;align-content:start" data-h="sf41">
 <sc-for list="{{ cols }}" as="col" hint-placeholder-count="6">
-<div style="gap:18px;display:flex;flex-direction:column">
+<div style="gap:18px;display:flex;flex-direction:column" data-fcol="{{ col.title }}">
 <span style="font-size:12px;letter-spacing:.12em;width:fit-content;display:block;color:rgba(255, 255, 255, 0.46);font-weight:500;text-transform:uppercase">{{ col.title }}</span>
 <div style="gap:12px;display:flex;flex-direction:column">
 <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="5">

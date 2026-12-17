@@ -2568,3 +2568,40 @@ header.v3head.hdr-hide{transform:translate3d(0,calc(-100% - 40px),0) !important;
 /* At the very top of the screen the glass top-highlight reads as a stray line: keep only the soft drop shadow */
 header.v3head.hdr-scrolled[data-h="hd0"]{box-shadow:rgba(27,20,52,.25) 0 10px 30px -20px !important}
 [data-theme="dark"] header.v3head.hdr-scrolled[data-h="hd0"]{box-shadow:rgba(0,0,0,.6) 0 12px 30px -18px !important}
+
+/* ── Mobile header (≤760px): logo + menu button; the menu opens below the header ── */
+.oh-burger{display:none}
+@media (max-width: 760px){
+  [data-h="hd0"]{height:auto !important;min-height:64px !important}
+  [data-h="hd1"]{grid-template-columns:1fr auto !important;grid-template-rows:auto !important;height:64px !important;min-height:64px !important;padding-top:0 !important;padding-bottom:0 !important;row-gap:0 !important;width:calc(100% - 36px) !important}
+  [data-h="hd23"],[data-h="hd28"],[data-h="hd30"]{display:none !important}
+  [data-h="hd26"]{gap:4px !important}
+  .oh-burger{display:flex !important}
+  html,body{overflow-x:clip}
+}
+@media (min-width: 761px){.oh-mnav{display:none !important}}
+.oh-burger path{transition:transform .32s cubic-bezier(.16,1,.3,1),opacity .2s;transform-origin:12px 12px;transform-box:view-box}
+[data-menu="open"] .oh-b1{transform:translateY(5px) rotate(45deg)}
+[data-menu="open"] .oh-b2{opacity:0}
+[data-menu="open"] .oh-b3{transform:translateY(-5px) rotate(-45deg)}
+header.v3head[data-menu="open"]{background-color:var(--oh-page) !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+header.v3head[data-menu="open"].hdr-hide{transform:none !important}
+.oh-burger:focus-visible{outline:2px solid rgb(43,79,216);outline-offset:2px}
+.oh-mlink[aria-current="page"]{color:var(--c135) !important}
+.oh-mnav{animation:ohMnav .34s cubic-bezier(.16,1,.3,1) both}
+@keyframes ohMnav{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
+html.oh-menu-open,html.oh-menu-open body{overflow:hidden}
+@media (prefers-reduced-motion: reduce){.oh-mnav{animation:none}.oh-burger path{transition:none}}
+
+/* ── Mobile layout fixes (≤760px) ── */
+@media (max-width: 760px){
+  /* Home results: one card per row instead of three 30px columns */
+  [data-h="ho351"]{grid-template-columns:minmax(0,1fr) !important;row-gap:16px !important}
+  /* Webinar strip above the footer: two centred rows, no overlap */
+  div:has(> span > [data-h="se66"]){height:auto !important;flex-wrap:wrap !important;justify-content:center !important;column-gap:14px !important;row-gap:10px !important;padding:14px 0 !important}
+  div:has(> span > [data-h="se66"]) > span{flex-wrap:wrap !important;justify-content:center !important}
+  [data-h="se59"],[data-h="se60"]{display:none !important}
+  /* Footer link columns: share the width and let long names wrap */
+  [data-h="sf41"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:20px !important}
+  [data-h="sf41"] *{white-space:normal !important;text-wrap:wrap !important;min-width:0}
+}

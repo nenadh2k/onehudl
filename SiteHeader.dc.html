@@ -12,7 +12,8 @@
 <link rel="stylesheet" href="onehudl.css">
 </helmet>
 
-<header style="top:40px;background-size:initial;transform:none;position:sticky;z-index:50;filter:blur(0px);isolation:isolate;will-change:transform;transition-property:background-color, box-shadow, border-color;transition-duration:0.35s, 0.35s, 0.35s;transition-timing-function:ease, ease, ease;transition-delay:var(--d,0ms)" class="v3head" style-before="content:&quot;&quot;;display:block;position:absolute;z-index:-1;color:var(--c12);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;transition:opacity 0.5s;height:calc(100% + 40px);background-size:initial;left:0px;right:0px;top:0px" data-h="hd0">
+<style data-hdcta-mobile="">@media (max-width:760px){html body header.v3head.v3head a.oh-hdcta.oh-hdcta{display:none !important}}</style>
+<header style="top:40px;background-size:initial;transform:none;position:sticky;z-index:50;filter:blur(0px);isolation:isolate;will-change:transform;transition-property:background-color, box-shadow, border-color;transition-duration:0.35s, 0.35s, 0.35s;transition-timing-function:ease, ease, ease;transition-delay:var(--d,0ms)" class="v3head" style-before="content:&quot;&quot;;display:block;position:absolute;z-index:-1;color:var(--c12);font-family:&quot;Inter Tight&quot;, system-ui, sans-serif;pointer-events:none;transition:opacity 0.5s;height:calc(100% + 40px);background-size:initial;left:0px;right:0px;top:0px" data-h="hd0" data-menu="{{ menuState }}">
   <div style="width:min(1240px,calc(100% - 44px));margin:0 auto;height:72px;grid-template-columns:minmax(max-content,1fr) auto minmax(max-content,1fr);gap:20px;display:grid;align-items:center" data-h="hd1">
     <a style="gap:10px;display:flex;justify-self:start;align-items:center;white-space:nowrap;text-wrap:nowrap;cursor:pointer;transition:transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.05s, opacity 0.6s 0.05s;color:var(--c138)" href="{{ homeHref }}" aria-label="ONEHUDL Dental home" style-hover="border-color:var(--c124);outline-color:var(--c124);color:var(--c124);-webkit-text-fill-color:var(--c124);text-decoration-color:var(--c124)" data-h="hd2">
       <svg style="flex:0 0 auto;display:block;overflow:hidden;fill:none" viewBox="0 0 2048 2048" width="26" height="26" fill="none">
@@ -45,12 +46,28 @@
       <sc-if value="{{ showSignIn }}" hint-placeholder-val="{{ true }}">
         <a style="height:38px;padding:0 16px;font-size:14px;letter-spacing:-0.005em;display:flex;align-items:center;border:1px solid var(--c141);border-radius:1000px;font-family:Inter, system-ui, sans-serif;font-weight:600;white-space:nowrap;text-wrap:nowrap;cursor:pointer;transition:background 0.15s, border-color 0.15s" href="Login.dc.html" style-hover="border-color:var(--c136);background-color:var(--c137)" data-h="hd28">Sign In</a>
       </sc-if>
-<sc-if value="{{ hasCta }}" hint-placeholder-val="{{ true }}">      <a style="gap:8px;height:38px;padding:0 18px;font-size:14px;transform:none;background-size:initial;letter-spacing:-0.005em;display:flex;position:relative;align-items:center;overflow:hidden;border-radius:1000px;background-color:rgb(43, 79, 216);isolation:isolate;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;white-space:nowrap;text-wrap:nowrap;cursor:pointer;transition:background 0.3s, box-shadow 0.4s" href="{{ ctaHref }}" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:1;border-radius:inherit;opacity:0;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;white-space:nowrap;text-wrap:nowrap;cursor:pointer;pointer-events:none;transition:opacity 0.35s;background-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%);top:-20%;right:0px;bottom:-20%;left:0px;transform:translateX(-110%) skewX(-20deg);width:70%" style-hover="border-color:rgb(36, 67, 191);background-color:rgb(36, 67, 191)" data-h="hd30" data-fx="glow">{{ ctaLabel }}<span style="font-size:16px;transform:translate(0px, 0px) scale(1, 1);line-height:1;letter-spacing:normal;display:block;position:relative;z-index:2;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;will-change:transform;transition:transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)" class="ms" data-h="hd31">arrow_outward</span></a></sc-if>
+<sc-if value="{{ hasCta }}" hint-placeholder-val="{{ true }}">      <a style="gap:8px;height:38px;padding:0 18px;font-size:14px;transform:none;background-size:initial;letter-spacing:-0.005em;display:flex;position:relative;align-items:center;overflow:hidden;border-radius:1000px;background-color:rgb(43, 79, 216);isolation:isolate;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;white-space:nowrap;text-wrap:nowrap;cursor:pointer;transition:background 0.3s, box-shadow 0.4s" class="oh-hdcta" href="{{ ctaHref }}" style-after="content:&quot;&quot;;display:block;position:absolute;z-index:1;border-radius:inherit;opacity:0;color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-weight:600;white-space:nowrap;text-wrap:nowrap;cursor:pointer;pointer-events:none;transition:opacity 0.35s;background-image:radial-gradient(circle 150px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.28),rgba(255,255,255,0) 70%);top:-20%;right:0px;bottom:-20%;left:0px;transform:translateX(-110%) skewX(-20deg);width:70%" style-hover="border-color:rgb(36, 67, 191);background-color:rgb(36, 67, 191)" data-h="hd30" data-fx="glow">{{ ctaLabel }}<span style="font-size:16px;transform:translate(0px, 0px) scale(1, 1);line-height:1;letter-spacing:normal;display:block;position:relative;z-index:2;flex-shrink:0;font-family:&quot;Material Symbols Rounded&quot;;font-weight:400;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 0, &quot;GRAD&quot; 0, &quot;opsz&quot; 24, &quot;wght&quot; 400;user-select:none;will-change:transform;transition:transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1)" class="ms" data-h="hd31">arrow_outward</span></a></sc-if>
+      <button type="button" class="oh-burger" data-h="hdm0" style="width:44px;height:44px;padding:0;margin-right:-6px;align-items:center;justify-content:center;border:0;border-radius:1000px;background:transparent;color:var(--c9);cursor:pointer;-webkit-tap-highlight-color:transparent" aria-label="{{ menuLabel }}" aria-expanded="{{ menuExp }}" aria-controls="oh-mnav" onClick="{{ toggleMenu }}">
+        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="oh-b1" d="M4 7h16"></path><path class="oh-b2" d="M4 12h16"></path><path class="oh-b3" d="M4 17h16"></path></svg></sc-if><sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg style="display:block" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"></path><path d="M18 6L6 18"></path></svg></sc-if>
+      </button>
     </div>
   </div>
+  <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
+    <div id="oh-mnav" class="oh-mnav" data-h="hdm1" style="position:absolute;left:0;right:0;top:100%;max-height:calc(100dvh - 64px);overflow-y:auto;padding:8px 22px 28px;background-color:var(--oh-page);border-bottom:1px solid var(--c139);box-shadow:rgba(16,22,40,.18) 0 24px 40px -24px">
+      <nav aria-label="Mobile" style="display:flex;flex-direction:column">
+        <sc-for list="{{ nav }}" as="it" hint-placeholder-count="5">
+          <a class="oh-mlink" data-h="hdm2" style="display:flex;align-items:center;justify-content:space-between;min-height:56px;font-family:Sora, sans-serif;font-size:22px;font-weight:500;letter-spacing:-0.02em;text-decoration:none;color:var(--c9);border-bottom:1px solid var(--c141)" aria-current="{{ it.cur }}" href="{{ it.href }}" onClick="{{ closeMenu }}">{{ it.label }}<span class="ms" aria-hidden="true" style="font-family:&quot;Material Symbols Rounded&quot;;font-size:20px;font-weight:400;color:var(--c10);font-feature-settings:&quot;liga&quot;">arrow_forward</span></a>
+        </sc-for>
+      </nav>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:24px">
+        <sc-if value="{{ hasCta }}" hint-placeholder-val="{{ true }}"><a href="{{ ctaHref }}" onClick="{{ closeMenu }}" style="display:flex;align-items:center;justify-content:center;gap:8px;height:52px;border-radius:1000px;background-color:rgb(43, 79, 216);color:rgb(255, 255, 255);font-family:Inter, system-ui, sans-serif;font-size:16px;font-weight:600;text-decoration:none">{{ ctaLabel }}<span class="ms" aria-hidden="true" style="font-family:&quot;Material Symbols Rounded&quot;;font-size:18px;font-weight:400;font-feature-settings:&quot;liga&quot;">arrow_outward</span></a></sc-if>
+        <sc-if value="{{ false }}" hint-placeholder-val="{{ false }}"><a href="Login.dc.html" onClick="{{ closeMenu }}" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:1000px;border:1px solid var(--c139);color:var(--c9);font-family:Inter, system-ui, sans-serif;font-size:16px;font-weight:600;text-decoration:none">Sign In</a></sc-if>
+      </div>
+    </div>
+  </sc-if>
 </header>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","platform","onboarding","webinar","contact","about","services",""],"default":"home","tsType":"string"},"nav":{"editor":"enum","options":["site","brand"],"default":"site","tsType":"string"},"ctaLabel":{"editor":"text","default":"Request a Demo","tsType":"string"},"ctaHref":{"editor":"text","default":"Contact.dc.html#contact","tsType":"string"},"showSignIn":{"editor":"boolean","default":true,"tsType":"boolean"},"$preview":{"width":1440,"height":72}}'>
+<script type="text/x-dc" data-dc-script data-props='{"current":{"editor":"enum","options":["home","platform","onboarding","webinar","contact","about","services",""],"default":"home","tsType":"string"},"nav":{"editor":"enum","options":["site","brand"],"default":"site","tsType":"string"},"ctaLabel":{"editor":"text","default":"Request a Demo","tsType":"string"},"ctaHref":{"editor":"text","default":"Contact.dc.html#contact","tsType":"string"},"showSignIn":{"editor":"boolean","default":true,"tsType":"boolean"},"startOpen":{"editor":"boolean","default":false,"tsType":"boolean","label":"Start open (menu preview)"},"$preview":{"width":1440,"height":72}}'>
 /* One header for every page. The site and the brand funnel share it: "nav" picks the link set,
    "current" marks the page you are on, the CTA follows the page. Phone menu, dark-band inversion and
    the sticky glass all come from onehudl.css. */
@@ -61,7 +78,24 @@ class Component extends DCLogic {
       brand: [["home","Home","Funnel-01-Brand-Site.dc.html"],["about","About","Funnel-01b-Brand-About.dc.html"],["services","Services","Funnel-01c-Brand-Services.dc.html"],["contact","Contact","Contact.dc.html"]]
     };
   }
+  state = { menuOpen: false };
+  setMenu(open) {
+    this.setState({ menuOpen: open });
+    try { document.documentElement.classList.toggle("oh-menu-open", open); } catch (e) {}
+  }
+  componentDidMount() {
+    this._esc = e => { if (e.key === "Escape" && this.state.menuOpen) this.setMenu(false); };
+    this._rz = () => { if (this.state.menuOpen && window.innerWidth > 760) this.setMenu(false); };
+    window.addEventListener("keydown", this._esc); window.addEventListener("resize", this._rz);
+    /* canvas preview only: shows the phone menu already open (no page scroll lock) */
+    if (this.props.startOpen) this.setState({ menuOpen: true });
+  }
+  componentWillUnmount() {
+    window.removeEventListener("keydown", this._esc); window.removeEventListener("resize", this._rz);
+    try { document.documentElement.classList.remove("oh-menu-open"); } catch (e) {}
+  }
   renderVals() {
+    const open = !!this.state.menuOpen;
     const p = this.props, set = p.nav === "brand" ? "brand" : "site", cur = p.current ?? "home";
     const list = this.NAV()[set];
     return {
@@ -70,7 +104,11 @@ class Component extends DCLogic {
       ctaLabel: p.ctaLabel ?? "Request a Demo",
       hasCta: (p.ctaLabel ?? "") !== "none",
       ctaHref: p.ctaHref ?? "Contact.dc.html#contact",
-      showSignIn: p.showSignIn ?? true
+      showSignIn: p.showSignIn ?? true,
+      menuOpen: open, menuClosed: !open, menuState: open ? "open" : "closed", menuExp: open ? "true" : "false",
+      menuLabel: open ? "Close menu" : "Open menu",
+      toggleMenu: this._tg || (this._tg = () => this.setMenu(!this.state.menuOpen)),
+      closeMenu: this._cl || (this._cl = () => this.setMenu(false))
     };
   }
 }
