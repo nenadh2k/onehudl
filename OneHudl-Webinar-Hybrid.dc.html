@@ -508,7 +508,7 @@
         <sc-for list="{{ tCols }}" as="col" hint-placeholder-count="3">
           <div style="flex:1 1 0;min-width:0;gap:16px;display:flex;flex-direction:column;will-change:transform" data-tcol="{{ $index }}">
           <sc-for list="{{ col.items }}" as="q" hint-placeholder-count="2">
-          <figure style="margin:0;gap:20px;padding:24px 28px 28px;display:flex;flex-direction:column;border:1px solid var(--c173);border-radius:24px;background-color:var(--c241);box-shadow:var(--s75);backdrop-filter:blur(24px);transition:transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);background-image:var(--b24)" style-hover="box-shadow:rgba(17, 18, 22, 0.1) 0px 0px 0px 1px, rgba(17, 18, 22, 0.08) 0px 14px 30px 0px;transform:translate(0px, -4px) scale(1, 1)">
+          <figure style="margin:0;gap:20px;padding:24px 28px 28px;display:flex;flex-direction:column;border:1px solid var(--c173);border-radius:24px;background-color:var(--c241);box-shadow:var(--s75);backdrop-filter:blur(24px);filter:{{ q.blur }};pointer-events:{{ q.pe }};user-select:{{ q.sel }};transition:transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.6s cubic-bezier(0.16, 1, 0.3, 1);background-image:var(--b24)" style-hover="box-shadow:rgba(17, 18, 22, 0.1) 0px 0px 0px 1px, rgba(17, 18, 22, 0.08) 0px 14px 30px 0px;transform:translate(0px, -4px) scale(1, 1)">
             <figcaption style="gap:14px;min-width:0;display:flex;align-items:center">
               <span style="width:48px;height:48px;flex:0 0 auto;display:block;position:relative;overflow:hidden;border-radius:50%;background-color:var(--c123);box-shadow:var(--s21);color:var(--c242)"><span style="inset:0;font-size:24px;line-height:1;letter-spacing:normal;display:flex;position:absolute;flex-shrink:0;justify-content:center;align-items:center;color:var(--c6);font-family:&quot;Material Symbols Rounded&quot;;white-space:nowrap;text-wrap:nowrap;font-feature-settings:&quot;liga&quot;;font-variation-settings:&quot;FILL&quot; 1;user-select:none" class="ms" aria-hidden="true">person</span><image-slot style="width:100%;height:100%;display:block;position:relative;font-family:system-ui, -apple-system, sans-serif" id="testi-photo-{{ q.n }}" shape="circle" placeholder="Photo" src="{{ q.photo }}"></image-slot></span>
               <span style="flex:1;gap:2px;min-width:0;display:flex;flex-direction:column">
@@ -720,7 +720,7 @@ class Component extends DCLogic {
     const tx = this.state.tExp || {};
     const items = T.map((x, i) => { const n = String(i + 1).padStart(2, "0"), long = x[2].length > 150 || /\n/.test(x[2]), on = false;
       return { n, metric: x[0], label: x[1], quote: x[2], name: x[3], place: x[4], big: false, small: true, size: "16px", photo: x[6] || PH[i % PH.length],
-        long, clamp: 3, moreLabel: "Read full story", moreRot: "rotate(0deg)",
+        long, clamp: 3, moreLabel: "Read full story", blur: i === 0 ? "none" : "blur(6px)", pe: i === 0 ? "auto" : "none", sel: i === 0 ? "auto" : "none", moreRot: "rotate(0deg)",
         onMore: () => this.setState({ tModal: i }) }; });
     if (!this._tmKey && typeof window !== "undefined") { this._tmKey = e => { if (e.key === "Escape" && this.state.tModal != null) this.setState({ tModal: null }); }; window.addEventListener("keydown", this._tmKey); }
     const mi = this.state.tModal, mx = mi != null ? T[mi] : null;
