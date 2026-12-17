@@ -2605,3 +2605,10 @@ html.oh-menu-open,html.oh-menu-open body{overflow:hidden}
   [data-h="sf41"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important;column-gap:20px !important}
   [data-h="sf41"] *{white-space:normal !important;text-wrap:wrap !important;min-width:0}
 }
+
+/* Phone: the page stays hidden until the phone layout script has arranged it (adds .m-ready),
+   so the desktop layout never flashes first. If the script does not run, it shows after 3s anyway. */
+@media (max-width: 760px){
+  html:not(.m-ready) main, html:not(.m-ready) footer{opacity:0;animation:ohMReveal 0s linear 3s forwards}
+}
+@keyframes ohMReveal{to{opacity:1}}
