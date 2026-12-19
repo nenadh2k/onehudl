@@ -2614,14 +2614,13 @@ html.oh-menu-open,html.oh-menu-open body{overflow:hidden}
 @keyframes ohMReveal{to{opacity:1}}
 
 /* Safari 26 tint. Safari 26 ignores <meta name="theme-color"> and colours its toolbars from the page
-   background, or from a fixed element at the top/bottom edge. These two 12px strips carry the accent
-   colour for Safari to sample; a mask keeps them invisible to people. Experimental: Apple may change
+   background, or from a fixed element at the top/bottom edge. These two 12px strips carry the accent blue at 90% opacity for Safari to sample; a mask keeps them invisible to people. Experimental: Apple may change
    the rule. Other browsers keep using the theme-color meta tags. */
 .oh-tint{position:fixed;left:0;right:0;height:12px;z-index:2147483000;pointer-events:none;
-  background-color:#2b4fd8;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+  background-color:rgba(43,79,216,.9);-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
 .oh-tint-top{top:0}
 .oh-tint-bottom{bottom:0}
-@media (prefers-color-scheme: dark){.oh-tint{background-color:#7b97ff}}
-body[data-theme="light"] .oh-tint{background-color:#2b4fd8}
-body[data-theme="dark"] .oh-tint{background-color:#7b97ff}
+@media (prefers-color-scheme: dark){.oh-tint{background-color:rgba(123,151,255,.9)}}
+body[data-theme="light"] .oh-tint{background-color:rgba(43,79,216,.9)}
+body[data-theme="dark"] .oh-tint{background-color:rgba(123,151,255,.9)}
 @media print{.oh-tint{display:none}}
