@@ -244,7 +244,7 @@
   --c92:rgb(13, 16, 22);
   --c93:rgb(83, 109, 196);
   --c94:color(srgb 0.952471 0.958118 0.966588);
-  --b43:url("assets/img/839645ffe1852c45266abd589f563fa8.jpg");
+  --b43:url("/_blob/839645ffe1852c45266abd589f563fa8");
   --b44:50% 30%;
   --b45:30%;
   --s26:none;
@@ -860,7 +860,7 @@
   --c92:rgb(154, 163, 178);
   --c93:rgb(83, 109, 196);
   --c94:rgba(255, 255, 255, 0.08);
-  --b43:url("assets/img/afa262f489d22571ed4eeff1aee77c81.jpg");
+  --b43:url("/_blob/afa262f489d22571ed4eeff1aee77c81");
   --b44:50% 50%;
   --b45:50%;
   --s26:rgba(16, 22, 40, 0.08) 0px 0px 0px 1px inset;
@@ -1236,8 +1236,8 @@
 }
 
 /* Material Symbols Rounded, trimmed to the icons and axes this site uses (FILL 0-1, wght 300-600, opsz 24, GRAD 0). Replaces the full Google Fonts file. */
-@font-face{font-family:'Material Symbols Rounded';font-style:normal;font-weight:300 600;font-display:block;src:url("assets/img/2cbc27bec8c9e53dd656cf7a53000760.woff2") format('woff2')}
-@font-face{font-family:'Material Symbols Rounded Local';font-style:normal;font-weight:100 700;font-display:block;src:url("assets/img/79d041290119a08a4be08eed66133f8a.woff2") format('woff2')}
+@font-face{font-family:'Material Symbols Rounded';font-style:normal;font-weight:300 600;font-display:block;src:url("/_blob/2cbc27bec8c9e53dd656cf7a53000760") format('woff2')}
+@font-face{font-family:'Material Symbols Rounded Local';font-style:normal;font-weight:100 700;font-display:block;src:url("/_blob/79d041290119a08a4be08eed66133f8a") format('woff2')}
 
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
@@ -2612,3 +2612,16 @@ html.oh-menu-open,html.oh-menu-open body{overflow:hidden}
   html:not(.m-ready) main, html:not(.m-ready) footer{opacity:0;animation:ohMReveal 0s linear 3s forwards}
 }
 @keyframes ohMReveal{to{opacity:1}}
+
+/* Safari 26 tint. Safari 26 ignores <meta name="theme-color"> and colours its toolbars from the page
+   background, or from a fixed element at the top/bottom edge. These two 12px strips carry the accent
+   colour for Safari to sample; a mask keeps them invisible to people. Experimental: Apple may change
+   the rule. Other browsers keep using the theme-color meta tags. */
+.oh-tint{position:fixed;left:0;right:0;height:12px;z-index:2147483000;pointer-events:none;
+  background-color:#2b4fd8;-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+.oh-tint-top{top:0}
+.oh-tint-bottom{bottom:0}
+@media (prefers-color-scheme: dark){.oh-tint{background-color:#7b97ff}}
+body[data-theme="light"] .oh-tint{background-color:#2b4fd8}
+body[data-theme="dark"] .oh-tint{background-color:#7b97ff}
+@media print{.oh-tint{display:none}}

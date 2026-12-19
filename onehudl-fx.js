@@ -736,3 +736,19 @@
   '@media (min-width:761px) and (max-width:900px){[data-h="hd22"]{display:none !important}[data-h="hd30"] .ms{display:none !important}[data-h="hd23"] a{padding:8px 8px !important;font-size:13px !important}}';
   var st=document.createElement('style');st.setAttribute('data-sp','hdrtablet');st.textContent=css;document.head.appendChild(st);
 })();
+
+;(function safariTint(){
+  /* Safari 26 colours its tab bar / toolbars from fixed elements at the top and bottom edges
+     instead of <meta name="theme-color">. Two invisible accent strips (styled in onehudl.css)
+     give it the site's accent colour. They are re-added if the page re-renders the body. */
+  function add(){
+    if(!document.body)return;
+    ['top','bottom'].forEach(function(side){
+      if(document.querySelector('.oh-tint-'+side))return;
+      var d=document.createElement('div');d.className='oh-tint oh-tint-'+side;d.setAttribute('aria-hidden','true');
+      document.body.appendChild(d);
+    });
+  }
+  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
+  addEventListener('load',add);setTimeout(add,1500);setInterval(add,5000);
+})();
