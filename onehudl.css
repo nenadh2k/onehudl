@@ -2613,14 +2613,36 @@ html.oh-menu-open,html.oh-menu-open body{overflow:hidden}
 }
 @keyframes ohMReveal{to{opacity:1}}
 
-/* Safari 26 tint. Safari 26 ignores <meta name="theme-color"> and colours its toolbars from the page
-   background, or from a fixed element at the top/bottom edge. These two 12px strips carry the accent blue at 90% opacity for Safari to sample; a mask keeps them invisible to people. Experimental: Apple may change
-   the rule. Other browsers keep using the theme-color meta tags. */
-.oh-tint{position:fixed;left:0;right:0;height:12px;z-index:2147483000;pointer-events:none;
-  background-color:rgba(43,79,216,.9);-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+/* Safari 26 tint. Safari 26 ignores <meta name="theme-color"> and colours its toolbars from a fixed
+   element across the top/bottom edge (iPhone), otherwise from the root (html) background (iPhone + Mac).
+   It needs a solid colour: translucent colours are blended or skipped. So the subtle accent tint is
+   precomputed as a solid colour: about 12% of the accent over the page colour in light, 18% in dark.
+   - html gets that colour (the body keeps the page colour, so the page itself looks the same);
+   - two 12px full-width strips at the top and bottom edge carry it for iPhone Safari. They paint
+     nothing (background-clip:text with no text) but keep their computed background colour.
+   Experimental: it leans on WebKit heuristics, not a public API. Other browsers keep theme-color. */
+html{background-color:#dde3f6 !important}
+@media (prefers-color-scheme: dark){html{background-color:#111935 !important}}
+html:has(> body[data-theme="light"]){background-color:#dde3f6 !important}
+html:has(> body[data-theme="dark"]){background-color:#111935 !important}
+.oh-tint{position:fixed;left:0;right:0;height:12px;z-index:2147483647;pointer-events:none;
+  background-color:#dde3f6;-webkit-background-clip:text;background-clip:text;color:transparent}
 .oh-tint-top{top:0}
 .oh-tint-bottom{bottom:0}
-@media (prefers-color-scheme: dark){.oh-tint{background-color:rgba(123,151,255,.9)}}
-body[data-theme="light"] .oh-tint{background-color:rgba(43,79,216,.9)}
-body[data-theme="dark"] .oh-tint{background-color:rgba(123,151,255,.9)}
+@media (prefers-color-scheme: dark){.oh-tint{background-color:#111935}}
+body[data-theme="light"] .oh-tint{background-color:#dde3f6}
+body[data-theme="dark"] .oh-tint{background-color:#111935}
 @media print{.oh-tint{display:none}}
+
+/* Pointer cursor on everything you can click: links, CTAs, buttons, tabs, selects, checkboxes,
+   radios and the pill-style choice labels in forms, including the text and icons inside them.
+   Text fields keep the text cursor; disabled buttons keep the default one. */
+a[href], a[href] *, button:not(:disabled), button:not(:disabled) *,
+[role="button"], [role="button"] *, [role="tab"], [role="tab"] *, [role="link"], [role="link"] *,
+[role="menuitem"], [role="menuitem"] *, [role="option"], [role="option"] *, summary, summary *,
+select, input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"], input[type="reset"], input[type="file"],
+input[type="checkbox"] + label, input[type="checkbox"] + label *, input[type="radio"] + label, input[type="radio"] + label *,
+label:has(> input[type="checkbox"]), label:has(> input[type="checkbox"]) *, label:has(> input[type="radio"]), label:has(> input[type="radio"]) *,
+.oh-burger, .oh-burger *, .oh-mlink, .oh-mlink *{cursor:pointer !important}
+button:disabled, button:disabled *, [aria-disabled="true"], [aria-disabled="true"] *{cursor:default !important}
+input[type="text"], input[type="email"], input[type="tel"], input[type="url"], input[type="search"], input[type="number"], input[type="password"], textarea{cursor:text !important}

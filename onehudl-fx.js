@@ -360,7 +360,7 @@
     P+'.m-more{display:inline-flex}',
     P+'.m-tabs{display:none !important}',
     /* FINAL 1.1 header (SiteHeader component): round mark, a small demo pill, the menu button */
-    P+'[data-h="hd20"], '+P+'[data-h="hd22"], '+P+'[data-h="hd2"] > span{display:none !important}',
+    P+'[data-h="hd2"] > span:is([data-h="hd20"],[data-h="hd22"]){display:block !important;white-space:nowrap !important}',P+'[data-h="hd2"]{min-width:0 !important}',
     P+'[data-h="hd2"] svg{width:28px !important;height:28px !important}',
     P+'[data-h="hd1"]{height:56px !important;min-height:56px !important;width:calc(100% - 32px) !important}',
     P+'[data-h="hd0"]{min-height:56px !important}',
