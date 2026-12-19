@@ -1,3 +1,91 @@
+/* Weekly webinar date. The live webinar runs every Saturday at 8:00 PM New York time (DST handled by the
+   browser's time-zone data). OHWebinar.start() is the session that is coming up or running now; an hour
+   after it starts, the site moves on to the next Saturday by itself, in a loop.
+   The pages are written with "Dec 19" / "December 19" (2026) as the placeholder date: every such text,
+   attribute, title and meta tag is rewritten to the current session, and links to
+   onehudl-masterclass.ics get a calendar file for that session. */
+;(function ohWebinar(){
+  if (window.OHWebinar) return;
+  var TZ = 'America/New_York', HOUR = 20, LEN = 60 * 60 * 1000;
+  function offsetMin(t){ // New York minus UTC, in minutes, at instant t
+    try {
+      var f = new Intl.DateTimeFormat('en-US', { timeZone: TZ, hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' });
+      var o = {}; f.formatToParts(new Date(t)).forEach(function(p){ o[p.type] = +p.value; });
+      return Math.round((Date.UTC(o.year, o.month - 1, o.day, o.hour % 24, o.minute) - t) / 60000);
+    } catch (e) { return -300; }
+  }
+  function nyDate(t){ var d = new Date(t + offsetMin(t) * 60000); return { y: d.getUTCFullYear(), m: d.getUTCMonth(), d: d.getUTCDate(), wd: d.getUTCDay() }; }
+  function at(y, m, d){ var g = Date.UTC(y, m, d, HOUR, 0); var s = g - offsetMin(g) * 60000; return g - offsetMin(s) * 60000; }
+  function start(now){
+    now = now || Date.now(); var n = nyDate(now), add = (6 - n.wd + 7) % 7;
+    var s = at(n.y, n.m, n.d + add);
+    if (now >= s + LEN) s = at(n.y, n.m, n.d + add + 7);
+    return s;
+  }
+  var MS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var ML = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function parts(t){ var n = nyDate(t || start()); return n; }
+  function z(t){ return new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ''); }
+  function ics(t){
+    t = t || start(); var p = parts(t), id = p.y + ('0' + (p.m + 1)).slice(-2) + ('0' + p.d).slice(-2);
+    return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//OneHudl//Webinar//EN','BEGIN:VEVENT','UID:onehudl-webinar-' + id + '@onehudl.com',
+      'DTSTAMP:' + z(Date.now()),'DTSTART:' + z(t),'DTEND:' + z(t + LEN),'SUMMARY:OneHudl Live Demo Webinar',
+      'DESCRIPTION:Live product demo for dental practices. Your webinar link will arrive by email before the event.','LOCATION:Online','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  }
+  window.OHWebinar = { start: start, len: LEN, parts: parts, ics: ics, utc: z,
+    icsHref: function(t){ return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(ics(t)); } };
+
+  // rewrite the placeholder date wherever it is written
+  var RX = /\b(Dec(?:ember)?)(\.?) 19\b(,? 2026)?/g, TEST = /\bDec(?:ember)?\.? 19\b/;
+  function fix(str){
+    var p = parts();
+    return str.replace(RX, function(_, mon, dot, yr){
+      var name = mon.length > 3 ? ML[p.m] : MS[p.m];
+      return name + (mon.length > 3 ? '' : dot) + ' ' + p.d + (yr ? yr.replace('2026', String(p.y)) : '');
+    });
+  }
+  var ATTRS = ['value', 'content', 'title', 'aria-label', 'placeholder', 'alt'];
+  function fixEl(el){
+    for (var i = 0; i < ATTRS.length; i++) {
+      var v = el.getAttribute && el.getAttribute(ATTRS[i]);
+      if (v && TEST.test(v)) { var nv = fix(v); el.setAttribute(ATTRS[i], nv); if (ATTRS[i] === 'value' && 'value' in el) el.value = nv; }
+    }
+    if (el.tagName === 'A') { var h = el.getAttribute('href') || ''; if (/onehudl-masterclass\.ics$/.test(h)) { el.setAttribute('href', OHWebinar.icsHref()); el.setAttribute('data-oh-ics', h); } }
+  }
+  function walk(root){
+    if (!root) return;
+    if (root.nodeType === 3) { if (TEST.test(root.nodeValue)) root.nodeValue = fix(root.nodeValue); return; }
+    if (root.nodeType !== 1 && root.nodeType !== 9) return;
+    if (root.nodeType === 1) { if (/^(SCRIPT|STYLE|TEXTAREA)$/.test(root.tagName)) return; fixEl(root); }
+    var tw = document.createTreeWalker(root, 5 /* elements + text */, null), n;
+    while ((n = tw.nextNode())) {
+      if (n.nodeType === 3) { if (TEST.test(n.nodeValue) && !/^(SCRIPT|STYLE)$/.test(n.parentNode && n.parentNode.tagName)) n.nodeValue = fix(n.nodeValue); }
+      else fixEl(n);
+    }
+  }
+  function head(){
+    if (TEST.test(document.title)) document.title = fix(document.title);
+    var m = document.querySelectorAll('meta[content]'); for (var i = 0; i < m.length; i++) fixEl(m[i]);
+  }
+  var queued = [], raf = 0;
+  function flush(){ raf = 0; var q = queued; queued = []; for (var i = 0; i < q.length; i++) walk(q[i]); head(); }
+  function queue(n){ queued.push(n); if (!raf) raf = (window.requestAnimationFrame || setTimeout)(flush); }
+  function boot(){
+    walk(document.body); head();
+    try {
+      new MutationObserver(function(list){
+        for (var i = 0; i < list.length; i++) {
+          var r = list[i];
+          if (r.type === 'characterData') { if (TEST.test(r.target.nodeValue)) queue(r.target); }
+          else if (r.type === 'attributes') { var v = r.target.getAttribute(r.attributeName) || ''; if (TEST.test(v) || (r.attributeName === 'href' && /onehudl-masterclass\.ics$/.test(v))) queue(r.target); }
+          else for (var j = 0; j < r.addedNodes.length; j++) queue(r.addedNodes[j]);
+        }
+      }).observe(document.documentElement, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ATTRS.concat(['href']) });
+    } catch (e) {}
+  }
+  if (document.body) boot(); else document.addEventListener('DOMContentLoaded', boot);
+})();
+
 /* ONEHUDL Dental · live magma backgrounds.
    [data-fx="magma"]      panel flow behind the content (data-fx-tone="dark" keeps the dark palette in both themes)
    [data-fx="magma-end"]  flow along the bottom of the closing CTA
@@ -349,7 +437,7 @@
     P+'.m-tcar::-webkit-scrollbar{display:none}',
     P+'.m-tcar figure{flex:0 0 84% !important;width:84% !important;max-width:84% !important;margin:0 !important;scroll-snap-align:start !important;padding:20px !important;gap:14px !important}',
     P+'.m-tcar figure blockquote{font-size:15px !important;line-height:1.5 !important}',
-    P+'#founder .m-letter:not(.m-open) > [data-reveal]:not(.m-rest){max-height:220px !important;overflow:hidden !important;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent) !important;mask-image:linear-gradient(180deg,#000 55%,transparent) !important}',
+    P+'#founder .m-letter:not(.m-open):has(> .m-more) > [data-reveal]:not(.m-rest){max-height:220px !important;overflow:hidden !important;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent) !important;mask-image:linear-gradient(180deg,#000 55%,transparent) !important}',
     P+'header.v3head .logomark path{opacity:1 !important;transform:none !important}',
     P+'header.v3head .logomark .lg-a{fill:#2B4FD8 !important}',P+'header.v3head .logomark .lg-b{fill:#101628 !important}',
     D+'header.v3head .logomark .lg-a, '+P+'[data-theme="dark"] header.v3head .logomark .lg-a{fill:#8EA6FF !important}',D+'header.v3head .logomark .lg-b, '+P+'[data-theme="dark"] header.v3head .logomark .lg-b{fill:#e8ecff !important}',
@@ -448,9 +536,9 @@
     var fs=document.querySelector('#founder');if(!fs)return;
     [].forEach.call(fs.querySelectorAll('div'),function(d){if(getComputedStyle(d).position==='sticky')mk(d,'m-unstick')});
     var col=null,best=0;[].forEach.call(fs.querySelectorAll('div'),function(d){var n=[].filter.call(d.children,function(c){return c.hasAttribute('data-reveal')}).length;if(n>best){best=n;col=d}});
-    if(!col)return;mk(col,'m-letter');
+    if(!col)return;
     var secs=[].filter.call(col.children,function(c){return c.hasAttribute('data-reveal')});
-    if(secs.length<2)return;
+    if(secs.length<2)return;mk(col,'m-letter');
     secs.forEach(function(c,i){if(i>0)mk(c,'m-rest')});
     if(col.querySelector(':scope > .m-more'))return;
     var b=document.createElement('button');b.type='button';b.className='m-more';
@@ -737,18 +825,20 @@
   var st=document.createElement('style');st.setAttribute('data-sp','hdrtablet');st.textContent=css;document.head.appendChild(st);
 })();
 
-;(function safariTint(){
-  /* Safari 26 colours its tab bar / toolbars from fixed elements at the top and bottom edges
-     instead of <meta name="theme-color">. Two invisible accent strips (styled in onehudl.css)
-     give it the site's accent colour. They are re-added if the page re-renders the body. */
-  function add(){
-    if(!document.body)return;
-    ['top','bottom'].forEach(function(side){
-      if(document.querySelector('.oh-tint-'+side))return;
-      var d=document.createElement('div');d.className='oh-tint oh-tint-'+side;d.setAttribute('aria-hidden','true');
-      document.body.appendChild(d);
-    });
-  }
-  if(document.body)add();else document.addEventListener('DOMContentLoaded',add);
-  addEventListener('load',add);setTimeout(add,1500);setInterval(add,5000);
+;(function faviconScheme(){
+  /* Favicon follows the browser's light / dark setting: the dark logo on a light tab bar, the light logo on a dark one.
+     favicon.svg switches by itself; this keeps every browser in step, also when the setting changes while the page is open. */
+  try {
+    var mq = matchMedia('(prefers-color-scheme: dark)');
+    var set = function(){
+      var m = mq.matches ? 'dark' : 'light', head = document.head; if (!head) return;
+      [].forEach.call(head.querySelectorAll('link[data-oh-fav]'), function(l){ l.remove(); });
+      [['image/svg+xml', 'favicon-' + m + '.svg', null], ['image/png', 'favicon-64-' + m + '.png', '64x64']].forEach(function(a){
+        var l = document.createElement('link'); l.rel = 'icon'; l.type = a[0]; l.href = a[1]; if (a[2]) l.sizes = a[2];
+        l.setAttribute('data-oh-fav', m); head.appendChild(l);
+      });
+    };
+    if (!document.querySelector('link[rel~="icon"][href*="favicon"]')) return; // only on site pages
+    set(); mq.addEventListener ? mq.addEventListener('change', set) : mq.addListener(set);
+  } catch (e) {}
 })();

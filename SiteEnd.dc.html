@@ -40,8 +40,9 @@
 /* The end of every page: the "Insights and Actions" closing band, the live-webinar strip with its countdown,
    and the site footer. onehudl.css gives the band its dark stage, glow and button. */
 class Component extends DCLogic {
-  START = Date.UTC(2026, 11, 20, 1, 0, 0); /* Sat, Dec 19 2026 · 8:00 PM ET */
-  LEN = 45 * 60 * 1000;
+  /* every Saturday 8:00 PM ET: onehudl-fx.js (OHWebinar) gives the session coming up or running now */
+  get START() { return window.OHWebinar ? window.OHWebinar.start() : Date.UTC(2026, 11, 20, 1, 0, 0); }
+  LEN = 60 * 60 * 1000;
   componentDidMount() { this._t = setInterval(() => this.forceUpdate(), 1000); }
   componentWillUnmount() { clearInterval(this._t); }
   status() {

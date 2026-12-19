@@ -4,17 +4,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="./support.js"></script>
 <style>html{background:#fff}@media (prefers-color-scheme: dark){html{background:#111116;color-scheme:dark}}</style>
-<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64-light.png" media="(prefers-color-scheme: light)">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64-dark.png" media="(prefers-color-scheme: dark)">
 <link rel="mask-icon" href="favicon-mask.svg" color="#2b4fd8">
-<meta name="theme-color" content="#2b4fd8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#7b97ff" media="(prefers-color-scheme: dark)">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <!-- Link previews (WhatsApp, iMessage, Slack, LinkedIn, X) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="OneHudl">
-<meta property="og:title" content="OneHudl Live Demo Webinar | Saturday, December 19 at 8:00 PM Eastern">
-<meta property="og:description" content="Join the OneHudl live demo webinar on Saturday, December 19 at 8:00 PM Eastern and see how OneHudl helps dental practices run more efficiently, profitably and intelligently.">
+<meta property="og:title" content="OneHudl Live Demo Webinar | This Saturday at 8:00 PM Eastern">
+<meta property="og:description" content="Join the OneHudl live demo webinar this Saturday at 8:00 PM Eastern and see how OneHudl helps dental practices run more efficiently, profitably and intelligently.">
 <meta property="og:url" content="https://nenadh2k.github.io/onehudl/OneHudl-Webinar-Hybrid.dc.html">
 <meta property="og:image" content="https://nenadh2k.github.io/onehudl/og-image.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -22,8 +21,8 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="OneHudl · Run the practice. Not just the schedule.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OneHudl Live Demo Webinar | Saturday, December 19 at 8:00 PM Eastern">
-<meta name="twitter:description" content="Join the OneHudl live demo webinar on Saturday, December 19 at 8:00 PM Eastern and see how OneHudl helps dental practices run more efficiently, profitably and intelligently.">
+<meta name="twitter:title" content="OneHudl Live Demo Webinar | This Saturday at 8:00 PM Eastern">
+<meta name="twitter:description" content="Join the OneHudl live demo webinar this Saturday at 8:00 PM Eastern and see how OneHudl helps dental practices run more efficiently, profitably and intelligently.">
 <meta name="twitter:image" content="https://nenadh2k.github.io/onehudl/og-image.jpg">
 </head>
 <body>
@@ -33,8 +32,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&amp;family=Inter+Tight:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>OneHudl Live Demo Webinar | Saturday, December 19 at 8:00 PM Eastern</title>
-<meta name="description" content="Join the OneHudl live demo webinar on Saturday, December 19 at 8:00 PM Eastern and see how OneHudl helps dental practices run more efficiently, profitably and intelligently.">
+<title>OneHudl Live Demo Webinar | This Saturday at 8:00 PM Eastern</title>
+<meta name="description" content="Join the OneHudl live demo webinar this Saturday at 8:00 PM Eastern and see how OneHudl helps dental practices run more efficiently, profitably and intelligently.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <script src="site-page.js"></script>
@@ -795,7 +794,8 @@ class Component extends DCLogic {
     const cta = this.props.ctaLabel ?? "Save my seat";
     const err = s.err || {}; const bad = {}; Object.keys(err).forEach(k => bad[k] = err[k] ? "1" : "0");
     const title = "OneHudl Live Demo Webinar", details = "Live product demo for dental practices. Your webinar link will arrive by email before the event.";
-    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OneHudl//Webinar//EN","BEGIN:VEVENT","UID:onehudl-demo-20261219@onehudl.com","DTSTAMP:20261010T000000Z","DTSTART:20261220T010000Z","DTEND:20261220T020000Z","SUMMARY:" + title,"DESCRIPTION:" + details,"END:VEVENT","END:VCALENDAR"].join("\r\n");
+    const wS = window.OHWebinar ? window.OHWebinar.start() : Date.UTC(2026, 11, 20, 1, 0, 0), wU = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, ""), wDates = wU(wS) + "/" + wU(wS + 36e5);
+    const ics = ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//OneHudl//Webinar//EN","BEGIN:VEVENT","UID:onehudl-demo-" + wU(wS).slice(0, 8) + "@onehudl.com","DTSTAMP:" + wU(Date.now()),"DTSTART:" + wU(wS),"DTEND:" + wU(wS + 36e5),"SUMMARY:" + title,"DESCRIPTION:" + details,"END:VEVENT","END:VCALENDAR"].join("\r\n");
     return {
       ...this.testiVals(), ...this.cdVals(), ...this.stepVals(),
       palette: key, theme: s.theme, fontKeyVal: this.fontKey(), paletteLabel: this.labelOf(key),
@@ -832,7 +832,7 @@ class Component extends DCLogic {
       spot: e => {},
       spotOff: e => { e.currentTarget.style.setProperty("--mx", "-400px"); e.currentTarget.style.setProperty("--my", "-400px"); },
       ...(() => {
-        const start = Date.UTC(2026, 11, 20, 1, 0, 0), diff = Math.max(0, start - (s.now || Date.now()));
+        const start = window.OHWebinar ? window.OHWebinar.start() : Date.UTC(2026, 11, 20, 1, 0, 0), diff = Math.max(0, start - (s.now || Date.now()));
         const d = Math.floor(diff / 864e5), h = Math.floor(diff / 36e5) % 24, m = Math.floor(diff / 6e4) % 60, sec = Math.floor(diff / 1e3) % 60;
         const p = n => String(n).padStart(2, "0");
         let lt = "8:00 PM ET";
@@ -890,7 +890,7 @@ class Component extends DCLogic {
         if (el.name === "software") { const f = el.form; const any = f.querySelectorAll('input[name="software"]:checked').length > 0; this.setState(st => ({ swOther: !!f.querySelector('input[name="software"][value="Other"]:checked'), err: Object.assign({}, st.err, any ? { software: false } : {}) })); }
       },
       onSubmit: e => this._submit(e),
-      gcalHref: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=20261220T010000Z/20261220T020000Z&details=" + encodeURIComponent(details),
+      gcalHref: "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" + encodeURIComponent(title) + "&dates=" + wDates + "&details=" + encodeURIComponent(details),
       icsHref: "data:text/calendar;charset=utf-8," + encodeURIComponent(ics)
     };
   }

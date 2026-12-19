@@ -65,7 +65,7 @@
   function numbers() {
     if (!IO || reduce) return;
     if (!numIO) numIO = new IntersectionObserver(function (es) { es.forEach(function (en) { if (!en.isIntersecting) return; numIO.unobserve(en.target); var el = en.target, to = parseFloat(el.getAttribute('data-count')), fmt = el.getAttribute('data-fmt') || '', t0 = performance.now();
-      (function step(now) { var k = Math.min(1, (now - t0) / 1700), e = 1 - Math.pow(1 - k, 3), v = Math.round(to * e).toLocaleString('en-US'); el.textContent = (fmt === '$' ? '$' + v : v + fmt); if (k < 1) requestAnimationFrame(step); })(t0); }); }, { threshold: 0.4 });
+      (function step(now) { var k = Math.min(1, (now - t0) / 1700), e = 1 - Math.pow(1 - k, 3), v = Math.round(to * e).toLocaleString('en-US'); el.textContent = (el.getAttribute('data-pre') || '') + (fmt === '$' ? '$' + v : v + fmt); if (k < 1) requestAnimationFrame(step); })(t0); }); }, { threshold: 0.4 });
     document.querySelectorAll('[data-count]').forEach(function (n) { if (!n.__cnt) { n.__cnt = 1; numIO.observe(n); } });
   }
 
